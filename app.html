@@ -111,6 +111,56 @@ a { color: var(--brand); }
     box-shadow: var(--shadow-sm); transition: transform .25s var(--ease-bounce), color .2s, border-color .2s;
 }
 .icon-btn:hover { transform: translateY(-2px); color: var(--brand); border-color: var(--brand-100); }
+/* استمارات التقييم */
+.af-lbl { display: block; font-weight: 900; font-size: 14px; margin: 16px 0 6px; color: var(--ink); }
+.af-card, .af-group { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
+.af-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.af-name { display: block; font-size: 17px; overflow-wrap: anywhere; }
+.af-acts { display: flex; gap: 6px; }
+.af-links { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.af-link { display: grid; grid-template-columns: minmax(120px, 1.2fr) 1fr auto; gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; text-align: start; font: inherit; color: var(--ink); cursor: pointer; }
+.af-link:hover, .af-stu:hover { border-color: var(--brand); }
+.af-link-t small { display: block; color: var(--ink-3); font-weight: 700; font-size: 12px; }
+.af-link-n { font-size: 13px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.af-prog { display: block; height: 8px; border-radius: 9px; background: var(--surface-3); overflow: hidden; }
+.af-prog > span { display: block; height: 100%; background: var(--brand); border-radius: 9px; }
+.af-progress { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin: 12px 0; }
+.af-crit, .af-ev { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface-2); }
+.af-crit-top { display: flex; gap: 8px; align-items: center; }
+.af-crit .note-input, .af-levels .note-input, .af-cls .note-input { margin: 0; }
+.af-crit-top .note-input:not(.af-max) { flex: 1; min-width: 0; }
+.af-max { flex: 0 0 90px; width: 90px; text-align: center; font-weight: 800; }
+.af-no { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-50); color: var(--brand-600); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; }
+.af-lv-scores { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+.af-lv-scores label span { display: block; font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 3px; }
+.af-levels { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.af-levels > span { display: inline-flex; gap: 4px; } .af-levels .note-input { width: 140px; }
+.af-crit-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .af-crit-foot b { font-size: 24px; }
+.af-cls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.af-cls select { flex: 1; min-width: 180px; } .af-scale { flex-basis: 100%; font-size: 12.5px; font-weight: 700; }
+.af-scale .ok { color: var(--good-ink); } .af-scale .wr { color: var(--warn-ink); }
+.af-tabs, .af-filter { margin-bottom: 10px; flex-wrap: wrap; } .af-filter { display: flex; }
+.af-list { display: flex; flex-direction: column; gap: 6px; }
+.af-stu { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); text-align: start; cursor: pointer; }
+.af-stu-n { flex: 1; min-width: 0; font-weight: 800; } .af-stu-s { text-align: end; }
+.af-tot { font-size: 16px; } .af-tot small { color: var(--ink-3); }
+.af-members, .af-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.af-mem { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.af-who { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; font-size: 18px; } .af-who .af-pick, .af-who > .card-sub { flex-basis: 100%; margin: 0; } .af-who .spacer { flex: 1; }
+.af-nav { display: flex; justify-content: space-between; gap: 8px; } .af-nav span { display: inline-flex; gap: 6px; }
+.af-ev-t { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .af-ev-t b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.af-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-opt { min-width: 44px; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.af-opt small { display: block; color: inherit; opacity: .7; font-size: 12px; }
+.af-opt.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.af-opts.num { margin-bottom: 8px; } .af-score { margin: 0 !important; width: 120px !important; text-align: center; font-weight: 900; font-size: 18px; }
+.af-score.over { border-color: var(--bad) !important; background: var(--bad-50); color: var(--bad-ink); }
+.af-sum { position: sticky; bottom: -24px; z-index: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--brand-50); color: var(--ink); border-radius: 14px; padding: 12px 16px; margin: 12px 0; font-weight: 800; } .af-sum b { font-size: 20px; }
+.af-wait { opacity: .55; }
+.af-logrow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+input.col-calc.locked { cursor: pointer; background-image: repeating-linear-gradient(45deg, rgba(131,144,168,.10) 0 6px, transparent 6px 12px); }
+.col-lock { border: 0; background: none; cursor: pointer; font-size: 13px; padding: 2px 4px; }
+@media (max-width: 620px) { .af-link { grid-template-columns: 1fr auto; } .af-link .af-prog { grid-column: 1 / -1; grid-row: 2; } .af-bar > .btn { flex: 1 1 45%; } .af-sum { bottom: -20px; } .af-stu { flex-wrap: wrap; } .af-stu-s { flex-basis: 100%; text-align: start; padding-inline-start: 34px; } .af-crit-top { flex-wrap: wrap; } .af-crit-top .note-input:not(.af-max) { flex: 1 1 70%; } }
 /* البحث عن طالب في كل الشعب */
 .find-modal { align-items: flex-start !important; padding-top: 9vh; }
 .find-box { max-width: 620px; width: 100%; padding: 0 !important; overflow: hidden; }
@@ -938,6 +988,7 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
             <button class="tool" onclick="openQuizMaker()"><span class="tool-ico" style="background:linear-gradient(135deg,#1a6fb0,#0e8f9e);--c:#1a6fb0"><i class="fa-solid fa-file-pen"></i></span>صانع الاختبارات<small>كود للطلاب</small></button>
             <button class="tool" onclick="openQuizResultsModal()"><span class="tool-ico" style="background:linear-gradient(135deg,#ef5b5b,#d03b3b);--c:#d03b3b"><i class="fa-solid fa-inbox"></i></span>استلام الإجابات<small>تصحيح تلقائي</small></button>
             <button class="tool" onclick="openAiGenerator()"><span class="tool-ico" style="background:linear-gradient(135deg,#8f7cf0,#6d5bd0);--c:#6d5bd0"><i class="fa-solid fa-puzzle-piece"></i></span>الأنشطة التفاعلية<small>ألعاب للطلاب</small></button>
+            <button class="tool" onclick="openForms()"><span class="tool-ico" style="background:linear-gradient(135deg,#f59ab5,#c2417a);--c:#c2417a"><i class="fa-solid fa-clipboard-check"></i></span>استمارات التقييم<small>أنشطة ومشاريع</small></button>
             <button class="tool" onclick="generateDetailedReports()"><span class="tool-ico" style="background:linear-gradient(135deg,#3a4b6e,#17223b);--c:#17223b"><i class="fa-solid fa-file-invoice"></i></span>التقارير والشهادات<small>لكل طالب</small></button>
             <button class="tool" onclick="openSchemaBuilder()"><span class="tool-ico" style="background:linear-gradient(135deg,#2bbf9a,#0b8f6e);--c:#0b8f6e"><i class="fa-solid fa-table-columns"></i></span>تخصيص الكشف<small>أعمدة ودرجات</small></button>
             <button class="tool" onclick="exportToExcel()"><span class="tool-ico" style="background:linear-gradient(135deg,#2f9e5b,#1d6f42);--c:#1d6f42"><i class="fa-solid fa-file-excel"></i></span>تصدير إكسل<small>الكشف كاملاً</small></button>
@@ -1371,6 +1422,15 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
             <kbd>Esc</kbd>
         </div>
         <div class="find-results" id="findStudentResults"></div>
+    </div>
+</div>
+
+<!-- استمارات التقييم -->
+<div id="modalForms" class="modal" style="z-index:2600;">
+    <div class="modal-content modal-large" style="max-width:860px;">
+        <span class="close-btn" onclick="closeModal('modalForms')">&times;</span>
+        <div class="modal-header"><span class="m-ico" style="background:#c2417a"><i class="fa-solid fa-clipboard-check"></i></span><div><h3 id="afTitle">استمارات التقييم</h3><p id="afSub"></p></div></div>
+        <div id="afBody"></div>
     </div>
 </div>
 
@@ -2103,6 +2163,7 @@ function updateView(skipDirtyCheck) {
         if (d.status !== 'success') { wrapper.innerHTML = `<div class="empty-state" style="color:var(--bad-ink)"><i class="fa-solid fa-circle-exclamation"></i>${esc(d.message || 'تعذر التحميل')}</div>`; return; }
         currentSheetData = d.data || {};
         currentSchema = Array.isArray(d.schema) ? d.schema : [];
+        currentLinks = d.links && !Array.isArray(d.links) ? d.links : {};
         if (currentSchema.length === 0) {
             currentSchema = defaultSchema(g);
         }
@@ -2141,7 +2202,7 @@ function renderDynamicTable(g, s) {
     }
 
     let th = `<th style="width:44px;">م</th><th class="name-cell">اسم الطالب</th>`;
-    currentSchema.forEach(col => { th += `<th title="${esc(col.name)}">${esc(col.name)}<span class="mx">من ${fmt(col.max)}</span><button class="col-tool" type="button" data-col="${esc(col.id)}" onclick="openColTools(event, this.dataset.col)" title="أدوات العمود: تعبئة سريعة ومسح" aria-label="أدوات العمود"><i class="fa-solid fa-ellipsis-vertical"></i></button></th>`; });
+    currentSchema.forEach(col => { th += `<th title="${esc(col.name)}">${esc(col.name)}<span class="mx">من ${fmt(col.max)}</span>${currentLinks[col.id] ? `<button class="col-lock" type="button" data-col="${esc(col.id)}" onclick="afOpenCell(this.dataset.col)" title="مقفل: درجته من استمارة «${esc(currentLinks[col.id].form_name)}». اضغط لفتحها">🔒</button>` : `<button class="col-tool" type="button" data-col="${esc(col.id)}" onclick="openColTools(event, this.dataset.col)" title="أدوات العمود: تعبئة سريعة ومسح" aria-label="أدوات العمود"><i class="fa-solid fa-ellipsis-vertical"></i></button>`}</th>`; });
     th += `<th>المجموع<span class="mx">من ${fmt(sumMax)}</span></th><th>النسبة<span class="mx">من المرصود</span></th><th>التقدير</th>`;
 
     let body = '';
@@ -2150,7 +2211,7 @@ function renderDynamicTable(g, s) {
         let cells = '';
         currentSchema.forEach(col => {
             const v = d.grades && d.grades[col.id] !== undefined && d.grades[col.id] !== null ? d.grades[col.id] : '';
-            cells += `<td><input type="number" inputmode="decimal" step="0.5" min="0" class="col-calc" data-col="${esc(col.id)}" data-max="${col.max}" value="${esc(v)}" oninput="calcTotal(this)" aria-label="${esc(col.name)}"></td>`;
+            cells += `<td><input type="number" inputmode="decimal" step="0.5" min="0" class="col-calc${currentLinks[col.id] ? ' locked' : ''}" ${currentLinks[col.id] ? 'readonly title="من استمارة التقييم. اضغط لفتح تقييم الطالب"' : ''} data-col="${esc(col.id)}" data-max="${col.max}" value="${esc(v)}" oninput="calcTotal(this)" aria-label="${esc(col.name)}"></td>`;
         });
         body += `<tr data-i="${i}"><td class="muted num">${i + 1}</td>
             <td class="name-cell"><button class="nm-btn" onclick="openStudentAnalytics(currentNameList[${i}], ${i})"><span id="name-${i}">${esc(name)}</span></button><span id="risk-${i}" class="risk-alert">⚠️ يحتاج متابعة</span></td>
@@ -3590,19 +3651,23 @@ async function saveCustomSchema() {
     btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التجهيز...';
 
     // تجهيز كشف كل شعبة: الحالية كما هي، والأخرى بعد مطابقة الأعمدة بالاسم
-    const jobs = [{ g, s, schema: newSchema, removed: currentSchema.filter(c => !newSchema.find(n => n.id === c.id)) }];
+    const jobs = [{ g, s, schema: newSchema, removed: currentSchema.filter(c => !newSchema.find(n => n.id === c.id)), links: currentLinks, old: currentSchema }];
     try {
         for (const t of others) {
             const r = await fetch(`${scriptURL}?action=get_grades&grade=${encodeURIComponent(t.g)}&section=${encodeURIComponent(t.s)}&t=${Date.now()}`);
             const dd = await r.json();
             if (dd.status !== 'success') throw new Error(`الصف ${t.g} · الشعبة ${t.s}: ${dd.message || 'تعذر التحميل'}`);
             const theirs = Array.isArray(dd.schema) && dd.schema.length ? dd.schema : defaultSchema(t.g);
-            jobs.push(Object.assign({ g: t.g, s: t.s }, mapSchemaTo(newSchema, theirs)));
+            jobs.push(Object.assign({ g: t.g, s: t.s, links: dd.links && !Array.isArray(dd.links) ? dd.links : {}, old: theirs }, mapSchemaTo(newSchema, theirs)));
         }
     } catch (e) { done(); return alert('❌ لم يُحفظ شيء. ' + (e.message || 'فشل الاتصال بالخادم.')); }
 
+    // أعمدة مربوطة باستمارات: حذفها يفك الربط، وتغيير درجتها القصوى يعيد تحويل الدرجات
+    jobs.forEach(j => { j.unlink = j.removed.some(c => j.links[c.id]); j.rescale = j.schema.filter(c => { const o = j.old.find(x => x.id === c.id); return j.links[c.id] && o && parseFloat(o.max) !== parseFloat(c.max); }); });
+    const rs = jobs.filter(j => j.rescale.length);
+    if (rs.length && !confirm('🔒 غيّرت الدرجة القصوى لأعمدة مربوطة باستمارات، وستُحوَّل درجات طلابها بالتناسب:\n\n' + rs.map(j => `• الصف ${j.g} · الشعبة ${j.s}: ${j.rescale.map(c => c.name).join('، ')}`).join('\n') + '\n\nمتابعة؟')) return done();
     const lost = jobs.filter(j => j.removed.length);
-    if (lost.length && !confirm('⚠️ ستُحذف هذه الأعمدة ولن تظهر درجاتها بعد الآن:\n\n' + lost.map(j => `• الصف ${j.g} · الشعبة ${j.s}: ${j.removed.map(r => r.name).join('، ')}`).join('\n') + '\n\nهل أنت متأكد؟')) return done();
+    if (lost.length && !confirm('⚠️ ستُحذف هذه الأعمدة ولن تظهر درجاتها بعد الآن:\n\n' + lost.map(j => `• الصف ${j.g} · الشعبة ${j.s}: ${j.removed.map(r => r.name + (j.links[r.id] ? ' 🔒 (مربوط باستمارة، وسيُفك الربط)' : '')).join('، ')}`).join('\n') + '\n\nهل أنت متأكد؟')) return done();
     if (isDirty && !confirm('لديك درجات غير محفوظة ستضيع عند إعادة تحميل الكشف. هل تريد المتابعة؟')) return done();
 
     const failed = [];
@@ -3610,7 +3675,7 @@ async function saveCustomSchema() {
         const j = jobs[i];
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ ${i + 1} / ${jobs.length}...`;
         try {
-            const r = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save_schema', grade: j.g, section: j.s, schema: j.schema }) });
+            const r = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save_schema', grade: j.g, section: j.s, schema: j.schema, unlink: j.unlink }) });
             const dd = await r.json();
             if (dd.status !== 'success') failed.push(`الصف ${j.g} · الشعبة ${j.s}`);
         } catch (e) { failed.push(`الصف ${j.g} · الشعبة ${j.s}`); }
@@ -4080,7 +4145,7 @@ function saveSheet(opts = {}) {
     clearTimeout(autosaveTimer);
     if (!opts.manual && !isDirty) return Promise.resolve(true);
     if (saveInFlight && !opts.flush) { if (isDirty) scheduleAutosave(); return saveInFlight; }
-    const invalid = document.querySelectorAll('#gradesBody .col-calc.over');
+    const invalid = document.querySelectorAll('#gradesBody .col-calc.over:not(.locked)');
     if (invalid.length) {
         if (!opts.manual) { setSaveState('blocked', invalid.length); return Promise.resolve(false); }
         if (!confirm(`⚠️ توجد ${invalid.length} درجة خارج المدى المسموح (أكبر من القصوى أو سالبة).\nسيتم حفظها كما هي. هل تريد المتابعة؟`)) { invalid[0].focus(); return Promise.resolve(false); }
@@ -4118,7 +4183,7 @@ function saveSheet(opts = {}) {
 // قبل تغيير الشعبة: يحفظ فوراً. يرجع false إذا تعذر بدء الحفظ (درجات خارج المدى)
 function flushBeforeLeave() {
     if (!isDirty) return true;
-    if (document.querySelector('#gradesBody .col-calc.over')) return false;
+    if (document.querySelector('#gradesBody .col-calc.over:not(.locked)')) return false;
     saveSheet({ flush: true });
     return true;
 }
@@ -4156,6 +4221,7 @@ document.addEventListener('focusin', e => { if (e.target.classList && e.target.c
 document.addEventListener('paste', e => {
     const el = e.target;
     if (!el.classList || !el.classList.contains('col-calc')) return;
+    if (el.readOnly) { e.preventDefault(); return toast('🔒 هذا العمود مربوط باستمارة تقييم.'); }
     const text = (e.clipboardData || window.clipboardData).getData('text') || '';
     const trimmed = text.replace(/\r/g, '').replace(/\n+$/, '');
     if (!/[\t\n]/.test(trimmed)) { // قيمة واحدة: نحوّل الأرقام العربية فقط
@@ -4168,7 +4234,7 @@ document.addEventListener('paste', e => {
     const allRows = [...document.querySelectorAll('#gradesBody tr')];
     const startR = allRows.indexOf(el.closest('tr'));
     const startC = [...el.closest('tr').querySelectorAll('.col-calc')].indexOf(el);
-    let filled = 0, skipped = 0, over = 0, cut = 0;
+    let filled = 0, skipped = 0, over = 0, cut = 0, locked = 0;
     const touched = new Set();
     rows.forEach((cells, r) => {
         const tr = allRows[startR + r];
@@ -4176,6 +4242,7 @@ document.addEventListener('paste', e => {
         const inputs = tr.querySelectorAll('.col-calc');
         cells.forEach((raw, c) => {
             const inp = inputs[startC + c]; if (!inp) { cut++; return; }
+            if (inp.readOnly) { locked++; return; }
             const v = toLatinDigits(raw.trim());
             if (v === '' || v === '-') { inp.value = ''; touched.add(tr); return; }
             const n = parseFloat(v);
@@ -4188,6 +4255,7 @@ document.addEventListener('paste', e => {
     if (touched.size) { setDirty(true); scheduleDashboard(); }
     let msg = `📋 تم لصق ${filled} درجة`;
     if (skipped) msg += ` · تجاهلت ${skipped} قيمة غير رقمية`;
+    if (locked) msg += ` · تجاهلت ${locked} خانة مقفلة 🔒`;
     if (cut) msg += ` · ${cut} قيمة زائدة عن حدود الكشف`;
     toast(msg, over ? 'warn' : 'good');
     if (over) toast(`⚠️ ${over} درجة أكبر من القصوى، ظاهرة بالأحمر في الكشف.`);
@@ -4233,6 +4301,7 @@ function colFill(colId, mode) {
     const col = currentSchema.find(c => String(c.id) === String(colId)); if (!col) return;
     const max = parseFloat(col.max);
     const inputs = [...document.querySelectorAll(`#gradesBody .col-calc[data-col="${CSS.escape(colId)}"]`)];
+    if (currentLinks[colId]) { closeColTools(); return toast('🔒 هذا العمود مربوط باستمارة تقييم.'); }
     if (mode === 'start') { closeColTools(); const t = inputs.find(i => i.value === '') || inputs[0]; focusCell(t); return; }
     let val = '';
     if (mode === 'max') val = max;
@@ -4347,6 +4416,462 @@ document.addEventListener('keydown', e => {
         e.preventDefault(); openFindStudent();
     }
 });
+
+
+// =====================================================================
+//  استمارات التقييم: مرجع درجات الأنشطة والمشاريع
+// =====================================================================
+let currentLinks = {};            // أعمدة الشعبة المفتوحة المربوطة باستمارات {العمود: {form_id, form_name}}
+let afForms = [], afClasses = []; // من الخادم
+let afView = 'list', afEd = null, afCls = null, afEv = null, afDirty = false, afBusy = false;
+
+const afPost = (action, d) => fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action }, d)) }).then(r => r.json());
+const afF = n => fmt(n, 2);
+const afCnt = n => n === 1 ? 'معيار واحد' : n === 2 ? 'معياران' : n <= 10 ? n + ' معايير' : n + ' معياراً';
+const afId = () => 'k' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+const afDate = ts => new Date(ts * 1000).toLocaleString('ar-OM', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const afBody = () => document.getElementById('afBody');
+const afVal = v => { const s = toLatinDigits(String(v ?? '').trim()); return s === '' || !/^\d*\.?\d+$/.test(s) ? null : Math.round(parseFloat(s) * 100) / 100; };
+// نفس معادلة الخادم: كما هو إذا تساوت القصوى، وإلا بالتناسب لأقرب نصف درجة
+const afScaled = (total, max, colMax) => Math.max(0, Math.min(colMax, Math.abs(max - colMax) < 0.001 ? Math.round(total * 100) / 100 : Math.round(total / max * colMax * 2) / 2));
+const afSchemaOf = c => c.schema && c.schema.length ? c.schema : defaultSchema(c.grade);
+const afClsName = c => `الصف ${c.grade} / ${c.section}`;
+const AF_ST = { done: ['b-good', 'قُيّم'], draft: ['b-warn', 'مسودة'], absent: ['b-bad', 'غائب'] };
+
+function afLeaveOk() { return !afDirty || confirm('لديك تعديلات غير محفوظة في هذه الشاشة. هل تريد تركها؟'); }
+function afTitle(t, sub) { document.getElementById('afTitle').innerText = t; document.getElementById('afSub').innerText = sub || ''; }
+function afLoading(t) { afBody().innerHTML = `<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>${t || 'جاري التحميل...'}</div>`; }
+function afFail(e) { alert('❌ ' + (e && e.message && e.message !== 'Failed to fetch' ? e.message : 'تعذر الاتصال بالخادم.')); }
+window.addEventListener('beforeunload', e => { if (afDirty) { e.preventDefault(); e.returnValue = ''; } });
+
+async function afLoad() {
+    const d = await afPost('get_forms', {});
+    if (d.status !== 'success') throw new Error(d.message);
+    afForms = d.forms; afClasses = d.classes;
+    const pos = (a, b) => (parseFloat(a.grade) - parseFloat(b.grade)) || String(a.grade).localeCompare(b.grade, 'ar') || (parseFloat(a.section) - parseFloat(b.section)) || String(a.section).localeCompare(b.section, 'ar');
+    afClasses.sort(pos); afForms.forEach(f => f.links.sort(pos));
+}
+async function openForms() {
+    openModal('modalForms');
+    if (afDirty) return; // عودة إلى شاشة فيها تعديلات لم تُحفظ
+    await afList();
+}
+async function afList() {
+    afView = 'list'; afDirty = false; afEd = afEv = null;
+    afTitle('استمارات التقييم', 'معاييرك ودرجاتها، والمرجع الأساسي لدرجة النشاط أو المشروع');
+    afLoading();
+    try { if (isDirty) await saveSheet({ flush: true }); await afLoad(); } catch (e) { afBody().innerHTML = `<div class="empty-state" style="color:var(--bad-ink)"><i class="fa-solid fa-wifi"></i>${esc(e.message === 'Failed to fetch' ? 'تعذر الاتصال بالخادم.' : e.message)}<br><button class="btn btn-soft" style="margin-top:12px" onclick="afList()">إعادة المحاولة</button></div>`; return; }
+    const cards = afForms.map(f => `<div class="af-card">
+        <div class="af-card-head"><div style="min-width:0"><b class="af-name">${esc(f.name)}</b><span class="card-sub">${afCnt(f.spec.criteria.length)} · من ${afF(f.spec.total)} · ${f.spec.mode === 'lvl' ? 'مستويات' : 'درجات رقمية'}</span></div>
+            <div class="af-acts">
+                <button class="btn btn-sm btn-soft" onclick="afEdit(${f.id})" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                <button class="btn btn-sm btn-soft" onclick="afEdit(${f.id}, true)" title="نسخ لنشاط آخر"><i class="fa-solid fa-copy"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="afDelete(${f.id})" title="حذف"><i class="fa-solid fa-trash"></i></button>
+            </div></div>
+        <div class="af-links">${f.links.map((l, k) => {
+            const c = afClasses.find(x => x.grade === l.grade && x.section === l.section), col = c && l.col ? afSchemaOf(c).find(x => String(x.id) === String(l.col)) : null;
+            const rest = l.students - l.done - l.absent, pct = l.students ? Math.round((l.done + l.absent) / l.students * 100) : 0;
+            return `<button class="af-link" onclick="afOpenClass(${f.id}, ${esc(JSON.stringify(l.grade))}, ${esc(JSON.stringify(l.section))})"><span class="af-link-t"><b>${esc(afClsName(l))}</b><small>${col ? '🔒 ' + esc(col.name) : 'غير مربوطة بالكشف'}</small></span>
+                <span class="af-prog"><span style="width:${pct}%"></span></span><span class="af-link-n">قُيّم ${l.done} من ${l.students}${l.absent ? ` · غائب ${l.absent}` : ''}${rest <= 0 ? ' ✅' : ''}</span></button>`;
+        }).join('') || '<span class="card-sub">لا توجد شعب.</span>'}</div></div>`).join('');
+    afBody().innerHTML = `<button class="btn btn-accent btn-lg btn-block" style="margin-bottom:14px" onclick="afEdit(0)"><i class="fa-solid fa-plus"></i> استمارة جديدة</button>` +
+        (cards || `<div class="empty-state"><i class="fa-solid fa-clipboard-check"></i>لا توجد استمارات بعد.<br><small>أنشئ استمارة بمعاييرك، ثم قيّم طلابك مباشرة بعد التنفيذ.</small></div>`);
+}
+
+// ---------- إنشاء الاستمارة وتعديلها ----------
+function afEdit(id, copy) {
+    const f = afForms.find(x => x.id === id);
+    const spec = f ? JSON.parse(JSON.stringify(f.spec)) : { mode: 'num', levels: [], criteria: [] };
+    afEd = { id: copy ? 0 : id, name: f ? (copy ? f.name + ' (نسخة)' : f.name) : '', mode: spec.mode, levels: spec.levels.length ? spec.levels : ['', ''],
+        criteria: spec.criteria.map(c => ({ id: copy ? afId() : c.id, name: c.name, max: spec.mode === 'num' ? c.max : '', scores: c.scores || [] })), links: {} };
+    if (!afEd.criteria.length) afEd.criteria.push({ id: afId(), name: '', max: '', scores: [] });
+    if (f && !copy) f.links.forEach(l => afEd.links[l.grade + '|' + l.section] = l.col || '');
+    afView = 'edit'; afDirty = false;
+    afTitle(afEd.id ? 'تعديل الاستمارة' : 'استمارة جديدة', 'اكتب معاييرك وحدد درجة كل معيار');
+    afRenderEd();
+}
+function afTouch() { afDirty = true; }
+function afTotal() {
+    return afEd.criteria.reduce((a, c) => a + (afEd.mode === 'lvl' ? Math.max(0, ...afEd.levels.map((_, i) => afVal(c.scores[i]) || 0)) : (afVal(c.max) || 0)), 0);
+}
+function afUpdTotal() {
+    const t = Math.round(afTotal() * 100) / 100;
+    document.getElementById('afTotal').innerText = afF(t);
+    document.querySelectorAll('#afBody .af-scale').forEach(el => el.innerHTML = afScaleNote(el.dataset.k, t));
+}
+function afScaleNote(k, total) {
+    const c = afClasses.find(x => x.grade + '|' + x.section === k), col = c && afEd.links[k] ? afSchemaOf(c).find(x => String(x.id) === String(afEd.links[k])) : null;
+    if (!col || !total) return '';
+    if (Math.abs(col.max - total) < 0.001) return '<span class="ok">✓ نفس درجة العمود</span>';
+    const ex = Math.round(total * 0.75 * 2) / 2;
+    return `<span class="wr">الاستمارة من ${afF(total)} والعمود من ${afF(col.max)}: تُحوَّل بالتناسب (مثال: ${afF(ex)} ← ${afF(afScaled(ex, total, parseFloat(col.max)))}، لأقرب نصف درجة)</span>`;
+}
+function afRenderEd() {
+    const e = afEd, lv = e.mode === 'lvl';
+    const crit = e.criteria.map((c, i) => `<div class="af-crit">
+        <div class="af-crit-top"><span class="af-no">${i + 1}</span><input class="note-input" maxlength="200" placeholder="اكتب المعيار" value="${esc(c.name)}" oninput="afEd.criteria[${i}].name=this.value; afTouch()">
+        ${lv ? '' : `<input class="note-input af-max" inputmode="decimal" placeholder="الدرجة" value="${esc(c.max)}" oninput="afEd.criteria[${i}].max=this.value; afTouch(); afUpdTotal()" aria-label="درجة المعيار">`}
+        <button class="btn btn-sm btn-soft" onclick="afMove(${i})" title="تحريك لأعلى" ${i ? '' : 'disabled'}><i class="fa-solid fa-arrow-up"></i></button>
+        <button class="btn btn-sm btn-danger" onclick="afEd.criteria.splice(${i},1); afTouch(); afRenderEd()" title="حذف المعيار"><i class="fa-solid fa-xmark"></i></button></div>
+        ${lv ? `<div class="af-lv-scores">${e.levels.map((l, k) => `<label><span>${esc(l || 'مستوى ' + (k + 1))}</span><input class="note-input" inputmode="decimal" placeholder="الدرجة" value="${esc(c.scores[k] ?? '')}" oninput="afEd.criteria[${i}].scores[${k}]=this.value; afTouch(); afUpdTotal()"></label>`).join('')}</div>` : ''}</div>`).join('');
+    const cls = afClasses.map(c => {
+        const k = c.grade + '|' + c.section, on = k in e.links, ka = esc(JSON.stringify(k));
+        const opts = afSchemaOf(c).map(col => { const t = c.links[col.id], busy = t && t.form_id !== e.id; return `<option value="${esc(col.id)}"${String(e.links[k]) === String(col.id) ? ' selected' : ''}${busy ? ' disabled' : ''}>${esc(col.name)} (من ${afF(col.max)})${busy ? ' — مربوط باستمارة أخرى' : ''}</option>`; }).join('');
+        return `<div class="af-cls${on ? ' on' : ''}"><label class="st-chip"><input type="checkbox" ${on ? 'checked' : ''} onchange="afToggleCls(${ka}, this.checked)">${esc(afClsName(c))}</label>
+            ${on ? `<select class="note-input" onchange="afEd.links[${ka}]=this.value; afTouch(); afUpdTotal()" aria-label="عمود الكشف"><option value="">بدون ربط بالكشف</option>${opts}</select><div class="af-scale" data-k="${esc(k)}"></div>` : ''}</div>`;
+    }).join('');
+    afBody().innerHTML = `<button class="btn btn-sm btn-soft" onclick="afBack()"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+        <label class="af-lbl">اسم النشاط أو المشروع</label><input class="note-input" maxlength="150" value="${esc(e.name)}" oninput="afEd.name=this.value; afTouch()" id="afName">
+        <label class="af-lbl">طريقة التقييم</label>
+        <div class="seg"><button class="${lv ? '' : 'on'}" onclick="afMode('num')">درجات رقمية</button><button class="${lv ? 'on' : ''}" onclick="afMode('lvl')">مستويات</button></div>
+        ${lv ? `<label class="af-lbl">أسماء المستويات</label><div class="af-levels">${e.levels.map((l, k) => `<span><input class="note-input" maxlength="60" placeholder="اسم المستوى ${k + 1}" value="${esc(l)}" oninput="afEd.levels[${k}]=this.value; afTouch()" onchange="afRenderEd()"><button class="btn btn-sm btn-danger" ${e.levels.length <= 2 ? 'disabled' : ''} onclick="afDelLevel(${k})" title="حذف المستوى"><i class="fa-solid fa-xmark"></i></button></span>`).join('')}${e.levels.length < 8 ? `<button class="btn btn-sm btn-soft" onclick="afEd.levels.push(''); afTouch(); afRenderEd()"><i class="fa-solid fa-plus"></i> مستوى</button>` : ''}</div>` : ''}
+        <label class="af-lbl">المعايير</label>${crit}
+        <div class="af-crit-foot"><button class="btn btn-soft" onclick="afAddCrit()" ${e.criteria.length >= 30 ? 'disabled' : ''}><i class="fa-solid fa-plus"></i> إضافة معيار</button><div>المجموع <b class="num" id="afTotal">0</b> درجة</div></div>
+        <label class="af-lbl">الشعب والعمود المربوط في كل شعبة</label><div class="af-clses">${cls || '<span class="card-sub">أضف شعبة أولاً من إدارة الطلاب.</span>'}</div>
+        <p class="card-sub">العمود المربوط يُقفل في الكشف 🔒 ولا تتغير درجته إلا من الاستمارة.</p>
+        <button class="btn btn-accent btn-lg btn-block" id="afSaveBtn" onclick="afSave()"><i class="fa-solid fa-floppy-disk"></i> حفظ الاستمارة</button>`;
+    afUpdTotal();
+}
+function afBack() { if (afLeaveOk()) afList(); }
+function afMode(m) { if (afEd.mode === m) return; afEd.mode = m; afTouch(); afRenderEd(); }
+function afAddCrit() {
+    afEd.criteria.push({ id: afId(), name: '', max: '', scores: [] }); afTouch(); afRenderEd();
+    const n = document.querySelectorAll('#afBody .af-crit'); n[n.length - 1].querySelector('input').focus();
+}
+function afMove(i) { const c = afEd.criteria; [c[i - 1], c[i]] = [c[i], c[i - 1]]; afTouch(); afRenderEd(); }
+function afDelLevel(k) { afEd.levels.splice(k, 1); afEd.criteria.forEach(c => c.scores.splice(k, 1)); afTouch(); afRenderEd(); }
+function afToggleCls(k, on) { if (on) afEd.links[k] = ''; else delete afEd.links[k]; afTouch(); afRenderEd(); }
+
+async function afSave() {
+    if (afBusy) return;
+    const e = afEd, lv = e.mode === 'lvl', bad = m => alert('⚠️ ' + m);
+    if (!e.name.trim()) return bad('اكتب اسم النشاط أو المشروع.');
+    if (!e.criteria.length) return bad('أضف معياراً واحداً على الأقل.');
+    if (lv) {
+        if (e.levels.some(l => !l.trim())) return bad('اكتب اسم كل مستوى.');
+        if (new Set(e.levels.map(l => l.trim())).size !== e.levels.length) return bad('يوجد مستويان بالاسم نفسه.');
+    }
+    for (const c of e.criteria) {
+        if (!c.name.trim()) return bad('يوجد معيار بلا اسم.');
+        if (lv ? e.levels.some((_, i) => afVal(c.scores[i]) === null) : !afVal(c.max)) return bad(lv ? `حدد درجة كل مستوى في المعيار «${c.name}».` : `حدد درجة المعيار «${c.name}» (أكبر من صفر).`);
+        if (lv && !Math.max(...e.levels.map((_, i) => afVal(c.scores[i])))) return bad(`درجات المعيار «${c.name}» كلها أصفار.`);
+    }
+    const keys = Object.keys(e.links);
+    if (!keys.length) return bad('اختر شعبة واحدة على الأقل.');
+    const f = afForms.find(x => x.id === e.id);
+    if (f) {
+        const gone = f.links.filter(l => !((l.grade + '|' + l.section) in e.links) && (l.done || l.draft || l.absent));
+        if (gone.length && !confirm('ستُزال من الاستمارة شعب فيها تقييمات: ' + gone.map(afClsName).join('، ') + '.\nتبقى درجاتها في الكشف ويُفتح العمود للتعديل. متابعة؟')) return;
+    }
+    const body = { id: e.id, name: e.name.trim(), mode: e.mode, levels: lv ? e.levels.map(l => l.trim()) : [],
+        criteria: e.criteria.map(c => ({ id: c.id, name: c.name.trim(), max: lv ? null : afVal(c.max), scores: lv ? e.levels.map((_, i) => afVal(c.scores[i])) : [] })),
+        links: keys.map(k => { const c = afClasses.find(x => x.grade + '|' + x.section === k); return { grade: c.grade, section: c.section, col: e.links[k] }; }) };
+    const btn = document.getElementById('afSaveBtn'); afBusy = true; btn.disabled = true;
+    try {
+        // شعبة لم يُخصص كشفها بعد: نثبت أعمدتها الافتراضية قبل الربط
+        for (const l of body.links) {
+            const c = afClasses.find(x => x.grade === l.grade && x.section === l.section);
+            if (l.col && !c.schema.length) {
+                const r = await afPost('save_schema', { grade: c.grade, section: c.section, schema: defaultSchema(c.grade) });
+                if (r.status !== 'success') throw new Error(r.message);
+                c.schema = defaultSchema(c.grade);
+            }
+        }
+        let d = await afPost('save_form', body);
+        while (d.status === 'spec_confirm' || d.status === 'conflict') {
+            if (d.status === 'spec_confirm') {
+                if (!confirm(`⚠️ غيّرت المعايير بعد تقييم ${d.count} طالباً.\n\nتبقى تقييماتهم ودرجاتهم المحفوظة كما هي بالمعايير السابقة، وتظهر عليها علامة «معايير سابقة». ولا تتغير درجة أي طالب إلا إذا أعدت تقييمه.\n\nحفظ المعايير الجديدة؟`)) return;
+                body.confirm_spec = true;
+            } else {
+                if (!confirm(`⚠️ العمود فيه درجات مختلفة لـ ${d.count} طالباً، وستُستبدل بدرجات الاستمارة:\n\n` + afConfText(d.conflicts) + '\n\nمتابعة؟')) return;
+                body.force = true;
+            }
+            d = await afPost('save_form', body);
+        }
+        if (d.status !== 'success') throw new Error(d.message);
+        afDirty = false;
+        toast('✅ تم حفظ الاستمارة.');
+        afReloadSheet(body.links.concat(f ? f.links : []));
+        await afList();
+    } catch (x) { afFail(x); }
+    finally { afBusy = false; if (btn.isConnected) btn.disabled = false; }
+}
+function afConfText(list) { return list.slice(0, 12).map(c => `• ${c.name}${c.class ? ` (${c.class})` : ''}: ${afF(c.old)} ← ${afF(c.new)}`).join('\n') + (list.length > 12 ? `\n… و${list.length - 12} آخرون` : ''); }
+// يحدّث الكشف المفتوح إذا كانت شعبته ضمن الشعب المتأثرة (بعد حفظ ما فيه)
+async function afReloadSheet(links) {
+    if (!links.some(l => l.grade === lastClass.g && l.section === lastClass.s)) return;
+    if (isDirty && !(await saveSheet({ flush: true }))) return toast('⚠️ احفظ الكشف ثم حدّث الصفحة لتظهر الأعمدة المقفلة.');
+    updateView(true);
+}
+async function afDelete(id) {
+    const f = afForms.find(x => x.id === id); if (!f) return;
+    const n = f.links.reduce((a, l) => a + l.done + l.draft + l.absent, 0);
+    if (!confirm(`حذف استمارة «${f.name}» نهائياً؟\n\n` + (n ? `ستُحذف تفاصيل تقييم ${n} طالباً وسجل تعديلاتهم، ولا يمكن استرجاعها.\n` : '') + 'تبقى الدرجات في الكشف ويُفتح العمود للتعديل.')) return;
+    try {
+        const d = await afPost('delete_form', { id });
+        if (d.status !== 'success') throw new Error(d.message);
+        toast('✅ تم حذف الاستمارة.'); afReloadSheet(f.links); afList();
+    } catch (e) { afFail(e); }
+}
+
+// ---------- شعبة الاستمارة: قائمة الطلاب والمتابعة ----------
+async function afOpenClass(id, grade, section, student) {
+    afView = 'class'; afDirty = false; afEv = null;
+    afTitle('استمارة التقييم', afClsName({ grade, section })); afLoading();
+    try {
+        const d = await afPost('get_form_class', { id, grade, section });
+        if (d.status !== 'success') throw new Error(d.message);
+        afCls = Object.assign(d, { grade, section, filter: (afCls && afCls.form.id === id && afCls.grade === grade && afCls.section === section && afCls.filter) || 'all', tab: 'students' });
+    } catch (e) { afFail(e); return afList(); }
+    if (student) { const i = afCls.students.findIndex(s => s.name === student); if (i >= 0) return afEvaluate([i]); }
+    afRenderCls();
+}
+const afStatus = s => s.eval ? s.eval.status : 'none';
+function afCellHTML(s) {
+    const e = s.eval;
+    if (!e) return '<span class="badge b-muted">لم يُقيّم</span>';
+    const old = e.status === 'done' && e.ver !== afCls.form.version ? ' <span class="badge b-muted" title="قُيّم قبل تعديل المعايير">معايير سابقة</span>' : '';
+    return (e.status === 'done' ? `<b class="num af-tot">${afF(e.total)}<small> / ${afF(e.max)}</small></b> ` : '') + `<span class="badge ${AF_ST[e.status][0]}">${AF_ST[e.status][1]}</span>${old}`;
+}
+function afRenderCls() {
+    const c = afCls; afView = 'class';
+    const n = k => c.students.filter(s => k === 'all' || (k === 'todo' ? ['none', 'draft'].includes(afStatus(s)) : afStatus(s) === k)).length;
+    afTitle(c.form.name, `${afClsName(c)} · ${c.col ? `مربوطة بعمود «${c.col.name}» (من ${afF(c.col.max)})` : 'غير مربوطة بالكشف'}`);
+    const pct = c.students.length ? Math.round((n('done') + n('absent')) / c.students.length * 100) : 0;
+    const head = `<div class="btn-row af-bar"><button class="btn btn-sm btn-soft" onclick="afList()"><i class="fa-solid fa-arrow-right"></i> الاستمارات</button>
+        <button class="btn btn-sm btn-soft" onclick="afPrintClass()"><i class="fa-solid fa-print"></i> طباعة الشعبة</button>
+        <button class="btn btn-sm btn-soft" onclick="afPrintBlank()"><i class="fa-regular fa-file"></i> استمارة فارغة</button>
+        <button class="btn btn-sm btn-good" onclick="afExcel()"><i class="fa-solid fa-file-excel"></i> إكسل</button></div>
+        <div class="af-progress"><b>قُيّم ${n('done')} من ${c.students.length}</b><span class="af-prog"><span style="width:${pct}%"></span></span></div>
+        <div class="seg af-tabs"><button class="${c.tab === 'students' ? 'on' : ''}" onclick="afCls.tab='students'; afRenderCls()">الطلاب</button><button class="${c.tab === 'groups' ? 'on' : ''}" onclick="afCls.tab='groups'; afRenderCls()">المجموعات (${c.groups.length})</button></div>`;
+    if (c.tab === 'groups') { afBody().innerHTML = head + afGroupsHTML(); return; }
+    const list = c.students.map((s, i) => [s, i]).filter(([s]) => c.filter === 'all' || (c.filter === 'todo' ? ['none', 'draft'].includes(afStatus(s)) : afStatus(s) === c.filter));
+    afBody().innerHTML = head + `<div class="seg af-filter">${[['all', 'الكل'], ['todo', 'لم يُقيّم'], ['done', 'قُيّم'], ['absent', 'غائب']].map(([k, t]) => `<button class="${c.filter === k ? 'on' : ''}" onclick="afCls.filter='${k}'; afRenderCls()">${t} (${n(k)})</button>`).join('')}</div>
+        <div class="af-list">${list.map(([s, i]) => `<button class="af-stu" onclick="afEvaluate([${i}])"><span class="reg-no">${i + 1}</span><span class="af-stu-n">${esc(s.name)}</span><span class="af-stu-s">${afCellHTML(s)}</span></button>`).join('') || '<div class="empty-state">لا يوجد طلاب في هذا التصنيف.</div>'}</div>`;
+}
+
+// ---------- المجموعات ----------
+function afGroupsHTML() {
+    const c = afCls, inG = new Set(c.groups.flatMap(g => g.students)), idx = n => c.students.findIndex(s => s.name === n);
+    const free = c.students.map((s, i) => [s, i]).filter(([s]) => !inG.has(s.name));
+    return `<div class="af-list">${c.groups.map((g, k) => `<div class="af-group"><div class="af-card-head"><b>${esc(g.name)} <span class="card-sub">${g.students.length} طلاب</span></b><div class="af-acts"><button class="btn btn-sm btn-primary" onclick="afEvalGroup(${k})"><i class="fa-solid fa-clipboard-check"></i> تقييم المجموعة</button><button class="btn btn-sm btn-danger" onclick="afDelGroup(${k})" title="حذف المجموعة"><i class="fa-solid fa-xmark"></i></button></div></div>
+        <div class="af-members">${g.students.filter(n => idx(n) >= 0).map(n => `<button class="af-mem" onclick="afEvaluate([${idx(n)}])" title="تعديل درجة الطالب وحده"><span class="reg-no">${idx(n) + 1}</span>${esc(shortName(n))} ${afCellHTML(c.students[idx(n)])}</button>`).join('')}</div></div>`).join('')}</div>
+        <div class="panel"><b>مجموعة جديدة</b><input class="note-input" id="afGName" maxlength="60" placeholder="اسم المجموعة" value="المجموعة ${c.groups.length + 1}" style="margin:8px 0">
+        <div class="af-pick">${free.map(([s, i]) => `<label class="st-chip"><input type="checkbox" class="af-gcb" value="${i}"><span class="reg-no">${i + 1}</span>${esc(shortName(s.name))}</label>`).join('') || '<span class="card-sub">كل الطلاب موزعون على مجموعات.</span>'}</div>
+        ${free.length ? '<button class="btn btn-soft btn-block" style="margin-top:10px" onclick="afAddGroup()"><i class="fa-solid fa-plus"></i> إضافة المجموعة</button>' : ''}</div>`;
+}
+async function afSaveGroups(groups) {
+    try {
+        const d = await afPost('save_form_groups', { id: afCls.form.id, grade: afCls.grade, section: afCls.section, groups });
+        if (d.status !== 'success') throw new Error(d.message);
+        afCls.groups = d.groups; afRenderCls(); return true;
+    } catch (e) { afFail(e); return false; }
+}
+function afAddGroup() {
+    const name = document.getElementById('afGName').value.trim(), sel = [...document.querySelectorAll('.af-gcb:checked')].map(c => afCls.students[+c.value].name);
+    if (!name) return alert('⚠️ اكتب اسم المجموعة.');
+    if (!sel.length) return alert('⚠️ اختر طلاب المجموعة.');
+    afSaveGroups([...afCls.groups, { name, students: sel }]);
+}
+function afDelGroup(k) { if (confirm(`حذف «${afCls.groups[k].name}»؟ تبقى تقييمات طلابها كما هي.`)) afSaveGroups(afCls.groups.filter((_, i) => i !== k)); }
+function afEvalGroup(k) {
+    const g = afCls.groups[k], ids = g.students.map(n => afCls.students.findIndex(s => s.name === n)).filter(i => i >= 0);
+    if (!ids.length) return alert('⚠️ لا يوجد طلاب في هذه المجموعة.');
+    afEvaluate(ids, g.name);
+}
+
+// ---------- شاشة التقييم ----------
+function afEvaluate(ids, group) {
+    const c = afCls, spec = c.form.spec, first = c.students[ids[0]], e = ids.length === 1 && !group ? first.eval : null;
+    const scores = {};
+    if (e && e.status !== 'absent') spec.criteria.forEach(k => {
+        const v = e.scores[k.id]; if (v === undefined || v === null) return;
+        // بعد تعديل المعايير: لا نستعيد إلا الدرجة التي ما زالت صالحة بالقيمة نفسها
+        const old = e.spec.criteria.find(x => x.id === k.id);
+        if (spec.mode === 'lvl') { if (e.spec.mode === 'lvl' && spec.levels[v] === e.spec.levels[v] && k.scores[v] !== undefined && old && old.scores[v] === k.scores[v]) scores[k.id] = v; }
+        else if (e.spec.mode === 'num' && v <= k.max) scores[k.id] = v;
+    });
+    // في المجموعة: الغائب لا يُشمل افتراضياً
+    afEv = { ids, group: group || null, on: new Set(ids.filter(i => !group || afStatus(c.students[i]) !== 'absent')), scores, note: e ? e.note : '', log: null };
+    afView = 'eval'; afDirty = false;
+    afRenderEv();
+}
+function afEvSum() {
+    const spec = afCls.form.spec; let t = 0, n = 0;
+    spec.criteria.forEach(k => { const v = afEv.scores[k.id]; if (v === undefined || v === null) return; n++; t += spec.mode === 'lvl' ? k.scores[v] : v; });
+    return { total: Math.round(t * 100) / 100, n, all: n === spec.criteria.length };
+}
+function afRenderEv() {
+    const c = afCls, spec = c.form.spec, ev = afEv, s = c.students[ev.ids[0]], e = ev.group ? null : s.eval, i = ev.ids[0];
+    const done = e && e.status === 'done', oldVer = e && e.status === 'done' && e.ver !== c.form.version;
+    afTitle(c.form.name, afClsName(c));
+    const who = ev.group ? `<div class="af-who"><b>${esc(ev.group)}</b><span class="card-sub">يُطبق التقييم على المحددين فقط. ألغِ تحديد الغائب.</span><div class="af-pick">${ev.ids.map(k => `<label class="st-chip"><input type="checkbox" ${ev.on.has(k) ? 'checked' : ''} onchange="this.checked ? afEv.on.add(${k}) : afEv.on.delete(${k}); afDirty=true"><span class="reg-no">${k + 1}</span>${esc(shortName(c.students[k].name))} ${afCellHTML(c.students[k])}</label>`).join('')}</div></div>`
+        : `<div class="af-who"><span class="reg-no" style="font-size:15px">${i + 1}</span><b>${esc(s.name)}</b> ${afCellHTML(s)}</div>`;
+    const crit = spec.criteria.map((k, n) => {
+        const v = ev.scores[k.id], ka = esc(JSON.stringify(k.id));
+        let ctl;
+        if (spec.mode === 'lvl') ctl = `<div class="af-opts">${spec.levels.map((l, j) => `<button class="af-opt${v === j ? ' on' : ''}" onclick="afSet(${ka}, ${j})">${esc(l)}<small>${afF(k.scores[j])}</small></button>`).join('')}</div>`;
+        else {
+            const quick = Number.isInteger(k.max) && k.max <= 10 ? `<div class="af-opts num">${Array.from({ length: k.max + 1 }, (_, j) => `<button class="af-opt${v === j ? ' on' : ''}" onclick="afSet(${ka}, ${j})">${j}</button>`).join('')}</div>` : '';
+            ctl = `${quick}<input class="note-input af-score" inputmode="decimal" placeholder="الدرجة" value="${v === undefined || v === null ? '' : esc(v)}" data-k="${esc(k.id)}" oninput="afType(${ka}, this)" aria-label="${esc(k.name)}">`;
+        }
+        return `<div class="af-ev"><div class="af-ev-t"><span class="af-no">${n + 1}</span><b>${esc(k.name)}</b><span class="card-sub">من ${afF(k.max)}</span></div>${ctl}</div>`;
+    }).join('');
+    const prevDetails = oldVer ? `<div class="hint">قُيّم هذا الطالب بمعايير سابقة: <b>${afF(e.total)} من ${afF(e.max)}</b> (${e.spec.criteria.map(k => { const v = e.scores[k.id]; return `${esc(k.name)}: ${afF(e.spec.mode === 'lvl' ? k.scores[v] : v)}`; }).join('، ')}). تبقى درجته كما هي ما لم تحفظ تقييماً جديداً.</div>` : '';
+    const manual = !ev.group && c.col && !done && s.grade !== null && s.grade !== undefined ? `<div class="hint">في عمود «${esc(c.col.name)}» درجة مرصودة سابقاً لهذا الطالب: <b>${afF(s.grade)}</b>. ستُسأل قبل استبدالها.</div>` : '';
+    afBody().innerHTML = `<div class="af-nav"><button class="btn btn-sm btn-soft" onclick="if (afLeaveOk()) { afDirty = false; afRenderCls(); }"><i class="fa-solid fa-arrow-right"></i> قائمة الطلاب</button><span>${ev.group ? '' : `<button class="btn btn-sm btn-soft" onclick="afGo(-1)" ${i ? '' : 'disabled'} title="السابق"><i class="fa-solid fa-chevron-right"></i></button><button class="btn btn-sm btn-soft" onclick="afGo(1)" ${i < c.students.length - 1 ? '' : 'disabled'} title="التالي"><i class="fa-solid fa-chevron-left"></i></button>`}</span></div>
+        ${who}${prevDetails}${manual}${crit}
+        <label class="af-lbl">ملاحظة (اختيارية)</label><textarea class="note-input" maxlength="500" rows="2" style="min-height:56px" oninput="afEv.note=this.value; afDirty=true">${esc(ev.note)}</textarea>
+        <div class="af-sum"><div>المجموع <b class="num" id="afSum"></b></div><div id="afCol"></div></div>
+        <div class="btn-row"><button class="btn btn-accent btn-lg" id="afDone" onclick="afSaveEval('done')"><i class="fa-solid fa-check"></i> ${ev.group ? 'اعتماد تقييم المجموعة' : 'اعتماد والتالي'}</button></div>
+        <div class="btn-row" style="margin-top:8px">${ev.group || done ? '' : `<button class="btn btn-sm btn-soft" onclick="afSaveEval('draft')">حفظ كمسودة</button>`}${ev.group ? '' : `<button class="btn btn-sm btn-soft" onclick="afSaveEval('absent')">غائب</button>${e ? `<button class="btn btn-sm btn-soft" onclick="afShowLog()"><i class="fa-solid fa-clock-rotate-left"></i> السجل</button><button class="btn btn-sm btn-danger" onclick="afClear()">مسح التقييم</button>` : ''}${done ? `<button class="btn btn-sm btn-soft" onclick="afPrintStudent()"><i class="fa-solid fa-print"></i> طباعة</button>` : ''}`}</div>
+        ${e ? `<p class="card-sub" style="margin-top:10px">آخر تقييم: ${afDate(e.updated)}</p>` : ''}<div id="afLog"></div>`;
+    afUpdSum();
+}
+function afUpdSum() {
+    const t = afEvSum(), c = afCls, max = c.form.spec.total;
+    document.getElementById('afSum').innerText = `${afF(t.total)} / ${afF(max)}`;
+    document.getElementById('afCol').innerHTML = c.col && Math.abs(c.col.max - max) > 0.001 ? `في الكشف: <b class="num">${afF(afScaled(t.total, max, parseFloat(c.col.max)))} / ${afF(c.col.max)}</b>` : '';
+    document.getElementById('afDone').classList.toggle('af-wait', !t.all || !!document.querySelector('#afBody .af-score.over'));
+}
+function afSet(id, v) {
+    if (afEv.scores[id] === v) delete afEv.scores[id]; else afEv.scores[id] = v;
+    afDirty = true; const y = document.querySelector('#modalForms .modal-content').scrollTop; afRenderEv(); document.querySelector('#modalForms .modal-content').scrollTop = y;
+}
+function afType(id, inp) {
+    const k = afCls.form.spec.criteria.find(x => x.id === id), raw = inp.value.trim(), v = afVal(raw);
+    const bad = raw !== '' && (v === null || v > k.max);
+    inp.classList.toggle('over', bad);
+    if (raw === '' || bad) delete afEv.scores[id]; else afEv.scores[id] = v;
+    const opts = inp.parentElement.querySelectorAll('.af-opt'); opts.forEach((b, j) => b.classList.toggle('on', !bad && v === j && raw !== ''));
+    afDirty = true; afUpdSum();
+}
+function afGo(d) { if (!afLeaveOk()) return; const n = afEv.ids[0] + d; if (n >= 0 && n < afCls.students.length) afEvaluate([n]); }
+async function afSaveEval(status) {
+    if (afBusy) return;
+    const c = afCls, ev = afEv, ids = ev.group ? [...ev.on] : ev.ids;
+    if (!ids.length) return alert('⚠️ حدد طالباً واحداً على الأقل.');
+    const over = document.querySelector('#afBody .af-score.over');
+    if (over && status !== 'absent') { over.focus(); return alert('⚠️ توجد درجة غير صحيحة أو أعلى من درجة المعيار.'); }
+    const t = afEvSum();
+    if (status === 'done' && !t.all) return alert(`⚠️ بقي ${c.form.spec.criteria.length - t.n} من المعايير بلا تقييم.`);
+    const prev = c.students[ids[0]].eval;
+    if (status === 'absent') {
+        if (prev && prev.status === 'done') { if (!confirm('هذا الطالب مُقيّم. تعليمه غائباً يمسح درجته من الكشف' + (c.col ? '' : ' والاستمارة') + '. متابعة؟')) return; }
+        else if (afDirty && t.n && !confirm('لن تُحفظ الدرجات التي أدخلتها لأن الطالب غائب. متابعة؟')) return;
+    }
+    const body = { id: c.form.id, version: c.form.version, grade: c.grade, section: c.section, students: ids.map(i => c.students[i].name), eval_status: status, scores: ev.scores, note: ev.note };
+    afBusy = true; const btn = document.getElementById('afDone'); btn.disabled = true;
+    try {
+        let d = await afPost('save_eval', body);
+        if (d.status === 'conflict') {
+            const g = d.conflicts.filter(x => x.kind === 'grade'), v = d.conflicts.filter(x => x.kind === 'eval');
+            if (!confirm((g.length ? `⚠️ توجد درجة مرصودة سابقاً في الكشف ستُستبدل:\n${afConfText(g)}\n\n` : '') + (v.length ? `⚠️ طلاب لهم تقييم فردي مختلف سيُستبدل (المجموع):\n${afConfText(v)}\n\nلإبقائه، ألغِ تحديدهم من المجموعة.\n\n` : '') + 'متابعة؟')) return;
+            d = await afPost('save_eval', Object.assign(body, { force: true }));
+        }
+        if (d.status !== 'success') throw new Error(d.message);
+        const now = Math.floor(Date.now() / 1000), tot = status === 'absent' ? 0 : d.total;
+        ids.forEach(i => {
+            const s = c.students[i];
+            s.eval = { status, scores: status === 'absent' ? {} : Object.assign({}, ev.scores), spec: c.form.spec, ver: c.form.version, total: tot, max: c.form.spec.total, note: ev.note, created: s.eval ? s.eval.created : now, updated: now };
+        });
+        d.saved.forEach(x => { const s = c.students.find(y => y.name === x.name); if (s) s.grade = x.grade; afSyncCell(x.name, d.col, x.grade); });
+        afDirty = false;
+        toast(status === 'done' ? `✅ تم اعتماد التقييم${c.col ? ' ونقل الدرجة إلى الكشف' : ''}.` : status === 'draft' ? '✅ حُفظت المسودة، ولم تنتقل الدرجة إلى الكشف.' : '✅ سُجّل غائباً.');
+        if (ev.group) { c.tab = 'groups'; return afRenderCls(); }
+        // التالي الذي لم يُقيّم بعد
+        const n = c.students.length; let nx = -1;
+        for (let k = 1; k < n; k++) { const j = (ids[0] + k) % n; if (['none', 'draft'].includes(afStatus(c.students[j]))) { nx = j; break; } }
+        if (nx < 0) { toast('🎉 اكتمل تقييم الشعبة.'); return afRenderCls(); }
+        afEvaluate([nx]); document.querySelector('#modalForms .modal-content').scrollTop = 0;
+    } catch (e) { afFail(e); }
+    finally { afBusy = false; if (btn.isConnected) btn.disabled = false; }
+}
+async function afClear() {
+    const c = afCls, s = c.students[afEv.ids[0]];
+    if (!confirm(`مسح تقييم «${s.name}»؟${s.eval.status === 'done' && c.col ? ' ستُمسح درجته من الكشف أيضاً.' : ''}\nيبقى المسح مسجلاً في سجل التعديلات.`)) return;
+    try {
+        const d = await afPost('delete_eval', { id: c.form.id, grade: c.grade, section: c.section, student: s.name });
+        if (d.status !== 'success') throw new Error(d.message);
+        if (d.cleared && d.col) { s.grade = null; afSyncCell(s.name, d.col, null); }
+        s.eval = null; afDirty = false; toast('✅ تم مسح التقييم.'); afEvaluate(afEv.ids);
+    } catch (e) { afFail(e); }
+}
+async function afShowLog() {
+    const box = document.getElementById('afLog'), c = afCls, s = c.students[afEv.ids[0]];
+    box.innerHTML = '<p class="card-sub"><i class="fa-solid fa-spinner fa-spin"></i></p>';
+    try {
+        const d = await afPost('get_eval_log', { id: c.form.id, grade: c.grade, section: c.section, student: s.name });
+        if (d.status !== 'success') throw new Error(d.message);
+        const t = (st, v) => !st ? 'بلا تقييم' : st === 'done' ? afF(v) : AF_ST[st][1] + (st === 'draft' ? ` (${afF(v)})` : '');
+        box.innerHTML = `<div class="panel" style="margin-top:10px"><b>سجل التعديلات</b>${d.log.map(l => `<div class="af-logrow"><span>${t(l.old_status, l.old_total)} ← <b>${t(l.new_status, l.new_total)}</b></span><span class="card-sub">${afDate(l.ts)}</span></div>`).join('') || '<p class="card-sub">لا توجد تعديلات.</p>'}</div>`;
+    } catch (e) { box.innerHTML = ''; afFail(e); }
+}
+
+// ---------- الربط بالكشف المفتوح ----------
+function afSyncCell(name, col, value) {
+    if (!col || !afCls || afCls.grade !== lastClass.g || afCls.section !== lastClass.s) return;
+    const i = currentNameList.indexOf(name), tr = i < 0 ? null : document.querySelector(`#gradesBody tr[data-i="${i}"]`), inp = cellIn(tr, col);
+    const d = currentSheetData[name]; if (d && d.grades) d.grades[col] = value;
+    if (inp) { inp.value = value === null ? '' : value; updateRowView(tr); scheduleDashboard(); }
+}
+// الضغط على خانة مقفلة يفتح تقييم الطالب
+function afOpenCell(col, i) {
+    const l = currentLinks[col]; if (!l) return;
+    if (afDirty) { openModal('modalForms'); return toast('⚠️ لديك تقييم لم يُحفظ. أكمله أولاً.'); }
+    openModal('modalForms');
+    afOpenClass(l.form_id, lastClass.g, lastClass.s, i === undefined ? null : currentNameList[i]);
+}
+document.addEventListener('click', e => {
+    const inp = e.target.closest && e.target.closest('#gradesBody .col-calc.locked');
+    if (inp) afOpenCell(inp.dataset.col, parseInt(inp.closest('tr').dataset.i));
+});
+
+// ---------- الطباعة والتصدير ----------
+const afScoreText = (spec, k, v) => v === undefined || v === null ? '—' : spec.mode === 'lvl' ? `${spec.levels[v]} (${afF(k.scores[v])})` : afF(v);
+const AF_P = { t: 'width:100%;border-collapse:collapse;font-size:13px;margin-top:10px', th: 'border:1px solid #b8c2d0;background:#e6f6f8;padding:6px;font-weight:800', td: 'border:1px solid #b8c2d0;padding:6px;text-align:center', tr: 'border:1px solid #b8c2d0;padding:6px;text-align:right' };
+function afPrintHead(sub) {
+    return `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0e8f9e;padding-bottom:8px"><div><div style="font-size:20px;font-weight:900">${esc(afCls.form.name)}</div><div style="font-size:13px;color:#4a5672">${sub}</div></div><div style="text-align:left;font-size:12px;color:#4a5672">منصة مِحور<br>المعلم: ${esc(localStorage.getItem('teacher_name') || '')}</div></div>`;
+}
+function afPrintEl(inner) { const d = document.createElement('div'); d.innerHTML = `<div>${inner}</div>`; return d.firstElementChild; }
+function afPrintStudent() {
+    const c = afCls, i = afEv.ids[0], s = c.students[i], e = s.eval;
+    const rows = e.spec.criteria.map((k, n) => `<tr><td style="${AF_P.td}">${n + 1}</td><td style="${AF_P.tr}">${esc(k.name)}</td><td style="${AF_P.td}">${afF(k.max)}</td><td style="${AF_P.td};font-weight:800">${esc(afScoreText(e.spec, k, e.scores[k.id]))}</td></tr>`).join('');
+    pdfSave(afPrintEl(afPrintHead(`${esc(afClsName(c))} · تاريخ التقييم: ${afDate(e.updated)}`) + `<p style="font-size:16px">الطالب: <b>${esc(s.name)}</b> · رقمه في السجل: <b>${i + 1}</b></p>
+        <table style="${AF_P.t}"><thead><tr><th style="${AF_P.th};width:40px">م</th><th style="${AF_P.th}">المعيار</th><th style="${AF_P.th}">الدرجة القصوى</th><th style="${AF_P.th}">درجة الطالب</th></tr></thead><tbody>${rows}<tr><td colspan="2" style="${AF_P.th}">المجموع</td><td style="${AF_P.th}">${afF(e.max)}</td><td style="${AF_P.th};font-size:16px">${afF(e.total)}</td></tr></tbody></table>
+        ${c.col && Math.abs(c.col.max - e.max) > 0.001 && s.grade !== null ? `<p style="font-size:13px">الدرجة في كشف الدرجات (${esc(c.col.name)}): <b>${afF(s.grade)} من ${afF(c.col.max)}</b></p>` : ''}${e.note ? `<p style="font-size:14px">ملاحظة: ${esc(e.note)}</p>` : ''}<p style="margin-top:40px">توقيع المعلم: ........................</p>`), `استمارة_${firstLast(s.name)}.pdf`);
+}
+function afRowsOf(c) {
+    const spec = c.form.spec;
+    return c.students.map((s, i) => {
+        const e = s.eval, same = e && e.ver === c.form.version;
+        // تقييم بمعايير سابقة: تُعرض درجات المعايير التي لم تتغير فقط، والمجموع كما اعتُمد
+        const vals = spec.criteria.map(k => { if (!e || e.status === 'absent') return null; const o = e.spec.criteria.find(x => x.id === k.id), v = e.scores[k.id]; return !o || v === undefined ? null : e.spec.mode === 'lvl' ? o.scores[v] : v; });
+        return { no: i + 1, name: s.name, vals, e, same, total: e && e.status === 'done' ? e.total : null, st: e ? AF_ST[e.status][1] + (e.status === 'done' && !same ? ` (معايير سابقة، من ${afF(e.max)})` : '') : 'لم يُقيّم', grade: c.col && s.grade !== undefined ? s.grade : null };
+    });
+}
+function afPrintClass() {
+    const c = afCls, spec = c.form.spec, rows = afRowsOf(c), sc = c.col && Math.abs(c.col.max - spec.total) > 0.001;
+    pdfSave(afPrintEl(afPrintHead(`${esc(afClsName(c))} · قُيّم ${rows.filter(r => r.total !== null).length} من ${rows.length} · ${new Date().toLocaleDateString('ar-OM')}`) + `<table style="${AF_P.t};font-size:${spec.criteria.length > 8 ? 10 : 12}px"><thead><tr><th style="${AF_P.th}">م</th><th style="${AF_P.th}">اسم الطالب</th>${spec.criteria.map(k => `<th style="${AF_P.th}">${esc(k.name)}<br><small>${afF(k.max)}</small></th>`).join('')}<th style="${AF_P.th}">المجموع<br><small>${afF(spec.total)}</small></th>${sc ? `<th style="${AF_P.th}">${esc(c.col.name)}<br><small>${afF(c.col.max)}</small></th>` : ''}<th style="${AF_P.th}">الحالة</th></tr></thead><tbody>
+        ${rows.map(r => `<tr><td style="${AF_P.td}">${r.no}</td><td style="${AF_P.tr}">${esc(r.name)}</td>${r.vals.map(v => `<td style="${AF_P.td}">${v === null || v === undefined ? '' : afF(v)}</td>`).join('')}<td style="${AF_P.td};font-weight:900">${r.total === null ? '' : afF(r.total)}</td>${sc ? `<td style="${AF_P.td}">${r.grade === null ? '' : afF(r.grade)}</td>` : ''}<td style="${AF_P.td}">${esc(r.st)}</td></tr>`).join('')}</tbody></table><p style="margin-top:30px">توقيع المعلم: ........................</p>`), `استمارة_${c.form.name}_${c.grade}-${c.section}.pdf`, true);
+}
+function afPrintBlank() {
+    const c = afCls, spec = c.form.spec;
+    pdfSave(afPrintEl(afPrintHead(`${esc(afClsName(c))} · التاريخ: ....../....../............`) + (spec.mode === 'lvl' ? `<p style="font-size:12px">المستويات: ${spec.levels.map(esc).join(' · ')}</p>` : '') + `<table style="${AF_P.t};font-size:${spec.criteria.length > 8 ? 10 : 12}px"><thead><tr><th style="${AF_P.th}">م</th><th style="${AF_P.th}">اسم الطالب</th>${spec.criteria.map(k => `<th style="${AF_P.th}">${esc(k.name)}<br><small>من ${afF(k.max)}</small></th>`).join('')}<th style="${AF_P.th}">المجموع<br><small>من ${afF(spec.total)}</small></th><th style="${AF_P.th}">ملاحظة</th></tr></thead><tbody>
+        ${c.students.map((s, i) => `<tr style="height:26px"><td style="${AF_P.td}">${i + 1}</td><td style="${AF_P.tr}">${esc(s.name)}</td>${spec.criteria.map(() => `<td style="${AF_P.td}"></td>`).join('')}<td style="${AF_P.td}"></td><td style="${AF_P.td};width:110px"></td></tr>`).join('')}</tbody></table>`), `استمارة_فارغة_${c.form.name}.pdf`, true);
+}
+function afExcel() {
+    if (typeof XLSX === 'undefined') return alert('⚠️ مكتبة الإكسل لم تُحمّل بعد، انتظر ثانية وحاول مجدداً.');
+    const c = afCls, spec = c.form.spec;
+    const head = ['م', 'اسم الطالب', ...spec.criteria.map(k => `${k.name} (${afF(k.max)})`), `المجموع (${afF(spec.total)})`, ...(c.col ? [`الكشف: ${c.col.name} (${afF(c.col.max)})`] : []), 'الحالة', 'ملاحظة', 'تاريخ التقييم'];
+    const rows = afRowsOf(c).map(r => [r.no, r.name, ...r.vals.map(v => v ?? ''), r.total ?? '', ...(c.col ? [r.grade ?? ''] : []), r.st, r.e ? r.e.note : '', r.e ? afDate(r.e.updated) : '']);
+    const ws = XLSX.utils.aoa_to_sheet([[c.form.name, '', afClsName(c)], [], head, ...rows]);
+    ws['!cols'] = head.map((h, k) => ({ wch: k === 1 ? 32 : Math.max(8, h.length + 2) }));
+    const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+    XLSX.utils.book_append_sheet(wb, ws, `صف ${c.grade}-${c.section}`.replace(/[\\\/?*\[\]:]/g, '-').slice(0, 30));
+    XLSX.writeFile(wb, `استمارة_${c.form.name.replace(/[\\\/:*?"<>|]/g, '-')}_${c.grade}-${c.section}.xlsx`);
+    toast('✅ تم تصدير الاستمارة إلى إكسل.');
+}
 
 </script>
 </body>
