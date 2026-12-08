@@ -111,6 +111,20 @@ a { color: var(--brand); }
     box-shadow: var(--shadow-sm); transition: transform .25s var(--ease-bounce), color .2s, border-color .2s;
 }
 .icon-btn:hover { transform: translateY(-2px); color: var(--brand); border-color: var(--brand-100); }
+/* إضافة طالب في رقم محدد */
+.mgr-pos { margin-bottom: 12px; }
+.mgr-pos .note-input { max-width: 200px; }
+.mgr-preview { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; max-height: 190px; overflow-y: auto; }
+.mgr-preview div { display: flex; gap: 8px; align-items: center; padding: 4px 8px; border-radius: 8px; color: var(--ink-2); }
+.mgr-preview .new { background: var(--good-50); color: var(--good-ink); font-weight: 900; }
+.mgr-preview .moved .reg-no { background: var(--warn-50); color: var(--warn-ink); }
+.mgr-preview .gap { justify-content: center; color: var(--ink-3); padding: 0; }
+.mgr-move .row .note-input { margin: 0; }
+.mgr-move .btn { margin-top: 10px; }
+#reinfSort { flex-wrap: wrap; }
+.reinf-card .rank-chip { margin-inline-start: auto; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+.leader-row.viol .leader-score { color: var(--bad-ink); }
+.leader-row .leader-sub { font-size: 12px; color: var(--ink-3); font-weight: 700; }
 /* استمارات التقييم */
 .af-lbl { display: block; font-weight: 900; font-size: 14px; margin: 16px 0 6px; color: var(--ink); }
 .af-card, .af-group { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
@@ -878,7 +892,7 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
     <div class="menu-user"><span class="avatar" id="menuAvatar">م</span><div><b id="menuUserName">المعلم</b><small id="menuUserRole">معلم</small></div></div>
     <button class="menu-item admin" id="adminMenuBtn" onclick="openAdminPanel()" style="display:none;"><i class="fa-solid fa-shield-halved"></i> لوحة مدير النظام</button>
     <button class="menu-item" onclick="toggleDarkMode()" id="menuThemeBtn"><i class="fa-solid fa-moon"></i> <span>الوضع الليلي</span></button>
-    <button class="menu-item" onclick="openModal('modalStudentManager'); toggleMenu();"><i class="fa-solid fa-user-graduate"></i> إدارة الطلاب والشعب</button>
+    <button class="menu-item" onclick="toggleMenu(); openStudentManager();"><i class="fa-solid fa-user-graduate"></i> إدارة الطلاب والشعب</button>
     <button class="menu-item" onclick="openModal('modalAbout'); toggleMenu();"><i class="fa-solid fa-circle-info"></i> عن المنصة</button>
     <button class="menu-item danger" onclick="doLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
     <div class="menu-foot">منصة مِحور 5.0 · تطوير أ. معاذ اليعقوبي</div>
@@ -975,7 +989,7 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
             <div class="card-sub" id="classChartNote" style="margin-top:8px;"></div>
         </div>
         <div class="card">
-            <div class="card-head"><h3 class="card-title"><span class="ico" style="background:var(--accent-50); color:var(--accent);"><i class="fa-solid fa-ranking-star"></i></span> فرسان الصدارة</h3><div class="spacer"></div><span class="card-sub">حسب نسبة المرصود</span></div>
+            <div class="card-head"><h3 class="card-title"><span class="ico" style="background:var(--accent-50); color:var(--accent);"><i class="fa-solid fa-ranking-star"></i></span> فرسان الصدارة</h3><div class="spacer"></div><div class="seg" id="leaderTabs" role="tablist"><button class="on" data-k="pct" onclick="setLeaderMode('pct')">الدرجات</button><button data-k="int" onclick="setLeaderMode('int')">⭐ التحفيز</button><button data-k="viol" onclick="setLeaderMode('viol')">⚠️ المخالفات</button></div></div>
             <div class="leader" id="leaderBoard"><div class="empty-state"><i class="fa-solid fa-trophy"></i>ستظهر الصدارة بعد رصد الدرجات</div></div>
         </div>
     </section>
@@ -1008,7 +1022,7 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
             <button class="tool" onclick="openModal('modalRadar')"><span class="tool-ico" style="background:linear-gradient(135deg,#ff7b7b,#e34948);--c:#e34948"><i class="fa-solid fa-traffic-light"></i></span>رادار الهدوء<small>إشارة ومستوى صوت</small></button>
             <button class="tool" onclick="openNotesModal()"><span class="tool-ico" style="background:linear-gradient(135deg,#a78bfa,#7c3aed);--c:#7c3aed"><i class="fa-solid fa-book-open-reader"></i></span>دفتر التحضير<small>ملاحظات الشعبة</small></button>
             <button class="tool" onclick="openRepoModal()"><span class="tool-ico" style="background:linear-gradient(135deg,#7d8cff,#5468ff);--c:#5468ff"><i class="fa-solid fa-cloud-arrow-up"></i></span>المستودع السحابي<small>ملفاتك</small></button>
-            <button class="tool" onclick="openModal('modalStudentManager')"><span class="tool-ico" style="background:linear-gradient(135deg,#3fd0d0,#0e8f9e);--c:#0e8f9e"><i class="fa-solid fa-user-plus"></i></span>إدارة الطلاب<small>إضافة وحذف</small></button>
+            <button class="tool" onclick="openStudentManager()"><span class="tool-ico" style="background:linear-gradient(135deg,#3fd0d0,#0e8f9e);--c:#0e8f9e"><i class="fa-solid fa-user-plus"></i></span>إدارة الطلاب<small>إضافة وحذف</small></button>
         </div>
     </section>
 
@@ -1018,6 +1032,7 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
             <h3 class="card-title"><span class="ico" style="background:var(--good-50); color:var(--good-ink);"><i class="fa-solid fa-star"></i></span> لوحة التعزيز والسلوك</h3>
             <span class="card-sub">اضغط على اسم الطالب لفتح بطاقته التحليلية</span>
             <div class="spacer"></div>
+            <div class="seg" id="reinfSort" role="tablist" aria-label="ترتيب الطلاب"><button class="on" data-k="no" onclick="setReinfSort('no')">السجل</button><button data-k="int" onclick="setReinfSort('int')">⭐ الأعلى تحفيزاً</button><button data-k="viol" onclick="setReinfSort('viol')">⚠️ الأكثر مخالفات</button></div>
             <input type="search" class="note-input" id="reinfSearch" placeholder="ابحث عن طالب..." style="max-width:220px; margin:0; padding:9px 12px;" oninput="filterReinf(this.value)">
         </div>
         <div class="reinforcement-grid" id="reinforcementGrid"><div class="empty-state"><i class="fa-solid fa-user-graduate"></i>اختر الصف والشعبة لعرض الطلاب</div></div>
@@ -1084,13 +1099,27 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
         <span class="close-btn" onclick="closeModal('modalStudentManager')">&times;</span>
         <div class="modal-header"><span class="m-ico" style="background:var(--brand)"><i class="fa-solid fa-user-graduate"></i></span><div><h3>إدارة الطلاب والشعب</h3><p>أضف شعبة جديدة أو طلاباً لشعبة موجودة</p></div></div>
         <div class="row">
-            <div><label class="label">رقم الصف</label><input type="text" id="mgrGrade" class="note-input" placeholder="مثال: 7"></div>
-            <div><label class="label">رقم الشعبة</label><input type="text" id="mgrSection" class="note-input" placeholder="مثال: 1"></div>
+            <div><label class="label">رقم الصف</label><input type="text" id="mgrGrade" class="note-input" placeholder="مثال: 7" oninput="mgrRefresh()"></div>
+            <div><label class="label">رقم الشعبة</label><input type="text" id="mgrSection" class="note-input" placeholder="مثال: 1" oninput="mgrRefresh()"></div>
         </div>
         <label class="label">أسماء الطلاب (كل اسم في سطر)</label>
-        <textarea id="mgrNamesList" class="note-input" style="min-height:170px;" placeholder="أحمد بن محمد...&#10;سالم بن علي..." oninput="document.getElementById('mgrCount').innerText = this.value.split('\n').filter(x=>x.trim()).length"></textarea>
+        <textarea id="mgrNamesList" class="note-input" style="min-height:170px;" placeholder="أحمد بن محمد...&#10;سالم بن علي..." oninput="mgrRefresh()"></textarea>
         <div class="card-sub" style="margin:-6px 0 12px;">عدد الأسماء: <b id="mgrCount" class="num">0</b> · الأسماء المكررة لا تُضاف مرتين</div>
+        <div id="mgrPosBox" class="mgr-pos" hidden>
+            <label class="label" for="mgrPos">رقم الطالب في السجل <span class="muted">(اتركه فارغاً للإضافة في آخر القائمة)</span></label>
+            <input type="text" inputmode="numeric" id="mgrPos" class="note-input" placeholder="في آخر القائمة" oninput="mgrRefresh()">
+            <div id="mgrPreview" class="mgr-preview"></div>
+        </div>
         <button id="btnAddStudents" onclick="saveStudentsToCloud()" class="btn btn-primary btn-lg btn-block" style="margin-bottom:10px;"><i class="fa-solid fa-plus"></i> إضافة وحفظ في السحابة</button>
+        <div id="mgrMoveBox" class="panel mgr-move" hidden>
+            <b><i class="fa-solid fa-arrow-down-1-9" style="color:var(--brand)"></i> تغيير رقم طالب في السجل</b>
+            <div class="row" style="margin-top:8px;">
+                <select id="mgrMoveName" class="note-input" style="flex:3;" aria-label="الطالب"></select>
+                <input type="text" inputmode="numeric" id="mgrMoveTo" class="note-input" style="flex:1; min-width:90px;" placeholder="الرقم الجديد" aria-label="الرقم الجديد">
+            </div>
+            <button class="btn btn-soft btn-block" id="btnMoveStudent" onclick="moveStudent()"><i class="fa-solid fa-check"></i> تطبيق الترتيب</button>
+            <div class="card-sub" style="margin-top:6px;">الدرجات والنقاط والمخالفات لا تتغير، يتغير الرقم فقط.</div>
+        </div>
         <button id="btnDeleteSection" onclick="deleteSectionFromCloud()" class="btn btn-danger btn-block"><i class="fa-regular fa-trash-can"></i> حذف هذا الصف والشعبة بالكامل</button>
     </div>
 </div>
@@ -2023,6 +2052,54 @@ function changeReinfVal(id, amt) {
     scheduleDashboard();
 }
 
+// يفتح إدارة الطلاب على الشعبة الحالية
+function openStudentManager() {
+    const g = document.getElementById('mgrGrade'), s = document.getElementById('mgrSection');
+    if (!g.value.trim() && !s.value.trim() && lastClass.g) { g.value = lastClass.g; s.value = lastClass.s; }
+    openModal('modalStudentManager'); mgrRefresh();
+}
+// معاينة ترتيب السجل قبل الإضافة، وقائمة "تغيير رقم طالب"
+function mgrRefresh() {
+    const g = document.getElementById('mgrGrade').value.trim(), s = document.getElementById('mgrSection').value.trim();
+    const cur = (studentsData[g] || {})[s] || [];
+    const names = [...new Set(document.getElementById('mgrNamesList').value.split('\n').map(n => n.replace(/^\s*[\d٠-٩]+[\.\-\)\s]+/, '').trim()).filter(Boolean))];
+    const fresh = names.filter(n => !cur.includes(n));
+    document.getElementById('mgrCount').innerText = names.length;
+    const box = document.getElementById('mgrPosBox'), prev = document.getElementById('mgrPreview');
+    box.hidden = !cur.length;
+    const mv = document.getElementById('mgrMoveBox'), sel = document.getElementById('mgrMoveName');
+    mv.hidden = cur.length < 2;
+    if (cur.length && sel.dataset.k !== g + '|' + s + '|' + cur.length) {
+        sel.dataset.k = g + '|' + s + '|' + cur.length;
+        sel.innerHTML = cur.map((n, i) => `<option value="${esc(n)}">${i + 1}. ${esc(n)}</option>`).join('');
+    }
+    if (!cur.length) return;
+    const raw = toLatinDigits(document.getElementById('mgrPos').value.trim()), pos = parseInt(raw);
+    if (!fresh.length) { prev.innerHTML = names.length ? '<div class="gap">كل الأسماء موجودة في الشعبة من قبل.</div>' : ''; return; }
+    if (raw !== '' && (!/^\d+$/.test(raw) || pos < 1 || pos > cur.length + 1)) { prev.innerHTML = `<div class="gap" style="color:var(--bad-ink)">الرقم يجب أن يكون بين 1 و ${cur.length + 1}.</div>`; return; }
+    const at = raw === '' ? cur.length : pos - 1;
+    const list = [...cur.slice(0, at).map(n => [n, 0]), ...fresh.map(n => [n, 1]), ...cur.slice(at).map(n => [n, 2])];
+    // نعرض ما حول موضع الإضافة فقط في القوائم الطويلة
+    const from = Math.max(0, at - 2), to = Math.min(list.length, at + fresh.length + 3);
+    prev.innerHTML = (from ? '<div class="gap">⋯</div>' : '') + list.slice(from, to).map(([n, t], k) => `<div class="${t === 1 ? 'new' : t === 2 ? 'moved' : ''}"><span class="reg-no">${from + k + 1}</span>${esc(n)}${t === 1 ? ' — جديد' : t === 2 ? ` <span class="muted">(كان ${cur.indexOf(n) + 1})</span>` : ''}</div>`).join('') + (to < list.length ? '<div class="gap">⋯</div>' : '');
+}
+function moveStudent() {
+    const g = document.getElementById('mgrGrade').value.trim(), s = document.getElementById('mgrSection').value.trim();
+    const cur = (studentsData[g] || {})[s] || [], name = document.getElementById('mgrMoveName').value;
+    const raw = toLatinDigits(document.getElementById('mgrMoveTo').value.trim()), to = parseInt(raw), from = cur.indexOf(name) + 1;
+    if (!/^\d+$/.test(raw) || to < 1 || to > cur.length) return alert(`⚠️ الرقم الجديد يجب أن يكون بين 1 و ${cur.length}.`);
+    if (to === from) return alert('⚠️ هذا هو رقمه الحالي.');
+    if (!confirm(`نقل «${name}» من الرقم ${from} إلى الرقم ${to}؟\nيتغير رقم ${Math.abs(to - from)} ${Math.abs(to - from) === 1 ? 'طالب' : 'طلاب'} بينهما. الدرجات لا تتغير.`)) return;
+    const btn = document.getElementById('btnMoveStudent'); btn.disabled = true;
+    if (isDirty) saveSheet({ flush: true });
+    fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'manage_students', sub_action: 'move', grade: g, section: s, name, position: to }) })
+    .then(r => r.json()).then(d => {
+        if (d.status !== 'success') return alert('❌ ' + (d.message || 'تعذر تغيير الترتيب.'));
+        localStorage.setItem('last_class', g + '|' + s);
+        alert(`✅ أصبح «${name}» رقم ${to} في السجل.`);
+        isDirty = false; location.reload();
+    }).catch(() => alert('❌ خطأ في الاتصال بالخادم.')).finally(() => { btn.disabled = false; });
+}
 function saveStudentsToCloud() {
     const grade = document.getElementById("mgrGrade").value.trim();
     const section = document.getElementById("mgrSection").value.trim();
@@ -2030,14 +2107,22 @@ function saveStudentsToCloud() {
     if (!grade || !section || !namesRaw) return alert("⚠️ الرجاء تعبئة الصف والشعبة ولصق الأسماء.");
     const namesArray = [...new Set(namesRaw.split('\n').map(n => n.replace(/^\s*[\d٠-٩]+[\.\-\)\s]+/, '').trim()).filter(n => n !== ""))];
     if (namesArray.length === 0) return alert("⚠️ القائمة لا تحتوي على أسماء صالحة.");
+    const cur = (studentsData[grade] || {})[section] || [];
+    const posRaw = toLatinDigits(document.getElementById('mgrPos').value.trim());
+    const pos = posRaw === '' ? 0 : parseInt(posRaw);
+    if (posRaw !== '' && (!/^\d+$/.test(posRaw) || pos < 1 || pos > cur.length + 1)) return alert(`⚠️ رقم السجل يجب أن يكون بين 1 و ${cur.length + 1}.`);
+    const fresh = namesArray.filter(n => !cur.includes(n));
+    if (!fresh.length) return alert('⚠️ كل الأسماء موجودة في الشعبة من قبل.');
+    if (pos && pos <= cur.length && !confirm(`سيُضاف ${fresh.length === 1 ? 'الطالب' : fresh.length + ' طلاب'} بدءاً من الرقم ${pos}، ويتأخر رقم ${cur.length - pos + 1} طالباً بعده بمقدار ${fresh.length}.\nالدرجات والنقاط والمخالفات لا تتغير.\n\nمتابعة؟`)) return;
     const btn = document.getElementById("btnAddStudents");
     btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`; btn.disabled = true;
-    fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: "manage_students", sub_action: "add", grade, section, names: namesArray }) })
+    if (isDirty) saveSheet({ flush: true });
+    fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: "manage_students", sub_action: "add", grade, section, names: namesArray, position: pos }) })
     .then(r => r.json())
     .then(d => {
         if (d.status === "success") {
             localStorage.setItem('last_class', grade + '|' + section);
-            alert(`✅ تم حفظ ${namesArray.length} اسماً في الصف ${grade} شعبة ${section}.`);
+            alert(`✅ تمت إضافة ${fresh.length} ${fresh.length === 1 ? 'طالب' : 'طلاب'} إلى الصف ${grade} شعبة ${section}${pos && pos <= cur.length ? ` بدءاً من الرقم ${pos}` : ' في آخر القائمة'}.`);
             isDirty = false; location.reload();
         } else alert("❌ حدث خطأ: " + d.message);
     })
@@ -2232,12 +2317,37 @@ function renderDynamicTable(g, s) {
         </div>`;
     }).join('');
     const q = document.getElementById('reinfSearch').value; if (q) filterReinf(q);
+    if (reinfSort !== 'no') applyReinfSort();
 
     document.querySelectorAll('#gradesBody tr').forEach(tr => updateRowView(tr));
     refreshDashboard();
     if (pendingStudentJump) { const n = pendingStudentJump; pendingStudentJump = null; setTimeout(() => showFoundStudent(n), 150); }
 }
 
+let reinfSort = 'no';
+function setReinfSort(k) {
+    reinfSort = k;
+    document.querySelectorAll('#reinfSort button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    applyReinfSort();
+}
+function applyReinfSort() {
+    const grid = document.getElementById('reinforcementGrid'), cards = [...grid.querySelectorAll('.reinf-card')];
+    if (!cards.length) return;
+    const val = c => { const i = currentNameList.indexOf(c.dataset.name), el = document.getElementById((reinfSort === 'viol' ? 'viol-' : 'int-') + i); return el ? parseInt(el.value) || 0 : 0; };
+    const idx = c => currentNameList.indexOf(c.dataset.name);
+    cards.sort((a, b) => reinfSort === 'no' ? idx(a) - idx(b) : (val(b) - val(a)) || (idx(a) - idx(b)));
+    let rank = 0, prev = null;
+    cards.forEach((c, k) => {
+        grid.appendChild(c);
+        let chip = c.querySelector('.rank-chip');
+        const v = val(c);
+        if (reinfSort === 'no' || !v) { if (chip) chip.remove(); return; }
+        if (v !== prev) { rank = k + 1; prev = v; }
+        if (!chip) { chip = document.createElement('span'); c.querySelector('.reinf-name').appendChild(chip); }
+        chip.className = 'rank-chip badge ' + (reinfSort === 'viol' ? 'b-bad' : 'b-good');
+        chip.innerText = (rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] + ' ' : '#' + rank + ' · ') + v;
+    });
+}
 function filterReinf(q) {
     q = q.trim();
     document.querySelectorAll('#reinforcementGrid .reinf-card').forEach(c => { c.style.display = !q || c.dataset.name.includes(q) ? '' : 'none'; });
@@ -2371,6 +2481,27 @@ function setChartMode(mode, btn) {
     renderClassChart(classStats());
 }
 
+let leaderMode = 'pct';
+function setLeaderMode(k) {
+    leaderMode = k;
+    document.querySelectorAll('#leaderTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    refreshDashboard();
+}
+// الأعلى تحفيزاً / الأكثر مخالفات (المتساوون يأخذون الترتيب نفسه)
+function renderLeaderBehavior(st, lb) {
+    const key = leaderMode === 'viol' ? 'violation' : 'interaction';
+    const rows = st.rows.filter(r => r[key] > 0).sort((a, b) => (b[key] - a[key]) || (a.i - b.i));
+    rows.forEach((r, k) => { r.brank = k && rows[k - 1][key] === r[key] ? rows[k - 1].brank : k + 1; });
+    const top = rows.filter(r => r.brank <= 6).slice(0, 10), max = rows.length ? rows[0][key] : 1;
+    const unit = n => leaderMode === 'viol' ? (n === 1 ? 'مخالفة' : n === 2 ? 'مخالفتان' : n <= 10 ? 'مخالفات' : 'مخالفة') : (n === 1 ? 'نقطة' : n === 2 ? 'نقطتان' : n <= 10 ? 'نقاط' : 'نقطة');
+    lb.innerHTML = top.length ? top.map(r => `
+        <div class="leader-row${leaderMode === 'viol' ? ' viol' : ''}" onclick="openStudentAnalytics(currentNameList[${r.i}], ${r.i})">
+            <span class="leader-rank">${r.brank === 1 ? '🥇' : r.brank === 2 ? '🥈' : r.brank === 3 ? '🥉' : r.brank}</span>
+            ${avatarHTML(r.name, 'width:36px;height:36px;font-size:13px;')}
+            <div style="min-width:0;"><div class="leader-name">${noTag(r.name)}${esc(shortName(r.name))}</div><div class="leader-meter"><span style="width:${r[key] / max * 100}%${leaderMode === 'viol' ? ';background:var(--bad)' : ''}"></span></div></div>
+            <span class="leader-score">${r[key]}<span class="leader-sub"> ${unit(r[key])}</span></span>
+        </div>`).join('') : `<div class="empty-state"><i class="fa-solid ${leaderMode === 'viol' ? 'fa-face-smile' : 'fa-star'}"></i>${leaderMode === 'viol' ? 'لا توجد مخالفات مسجلة 👏' : 'لم تُسجل نقاط تحفيز بعد'}</div>`;
+}
 function refreshDashboard() {
     const st = classStats();
     const n = st.rows.length;
@@ -2388,6 +2519,7 @@ function refreshDashboard() {
 
     // الصدارة
     const lb = document.getElementById('leaderBoard');
+    if (leaderMode !== 'pct') { renderLeaderBehavior(st, lb); renderClassChart(st); return; }
     const top = st.sorted.slice(0, 6);
     lb.innerHTML = top.length ? top.map(r => `
         <div class="leader-row" onclick="openStudentAnalytics(currentNameList[${r.i}], ${r.i})">
