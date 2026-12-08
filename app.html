@@ -5112,9 +5112,9 @@ async function pjRender() {
     setTimeout(() => { const on = document.querySelector('#pjMode .on'); if (on) pjSetMode(on); }, 0);
     const settings = `<div class="panel pj-set"><b>${b ? '⚙️ إعدادات الاستلام' : '📥 تفعيل استلام المشاريع لهذه الشعبة'}</b>
         <label class="af-lbl">طريقة التسليم</label>
-        <div class="seg pj-mode" id="pjMode"><button type="button" data-v="self" class="${pjModeOf(b) === 'self' ? 'on' : ''}" onclick="pjSetMode(this)">🙋 الطلاب يختارون مجموعتهم</button><button type="button" data-v="groups" class="${pjModeOf(b) === 'groups' ? 'on' : ''}" onclick="pjSetMode(this)">👥 مجموعات وزعتها في المنصة</button><button type="button" data-v="one" class="${pjModeOf(b) === 'one' ? 'on' : ''}" onclick="pjSetMode(this)">👤 فردي</button></div>
+        <div class="seg pj-mode" id="pjMode"><button type="button" data-v="self" class="${pjModeOf(b) === 'self' ? 'on' : ''}" onclick="pjSetMode(this)">🙋 الطالب يحدد زملاءه عند الرفع</button><button type="button" data-v="groups" class="${pjModeOf(b) === 'groups' ? 'on' : ''}" onclick="pjSetMode(this)">👥 مجموعات وزعتها في المنصة</button><button type="button" data-v="one" class="${pjModeOf(b) === 'one' ? 'on' : ''}" onclick="pjSetMode(this)">👤 فردي</button></div>
         <div class="card-sub" id="pjModeHint" style="margin-top:6px"></div>
-        <div class="row pj-self" id="pjSelf"><div><label class="af-lbl">عدد المجموعات</label><input class="note-input" id="pjN" inputmode="numeric" value="${b && b.self_groups ? b.self_groups : Math.max(c.groups.length, Math.ceil(c.students.length / 4)) || 6}"></div><div><label class="af-lbl">أقصى عدد للمجموعة (اختياري)</label><input class="note-input" id="pjMax" inputmode="numeric" placeholder="بلا حد" value="${b && b.group_max ? b.group_max : ''}"></div></div>
+        <div class="row pj-self" id="pjSelf"><div><label class="af-lbl">أقصى عدد للمجموعة (اختياري)</label><input class="note-input" id="pjMax" inputmode="numeric" placeholder="بلا حد" value="${b && b.group_max ? b.group_max : ''}"></div></div>
         <label class="af-lbl">عنوان المشروع كما يراه الطلاب</label><input class="note-input" id="pjTitle" maxlength="150" value="${esc(b ? b.title : c.form.name)}">
         <label class="af-lbl">تعليمات للطلاب (اختياري)</label><textarea class="note-input" id="pjInstr" maxlength="3000" rows="3" placeholder="مثال: ارفعوا ملف العرض ومجلد البرنامج، وأضيفوا رابط الفيديو.">${esc(b ? b.instructions : '')}</textarea>
         <div class="row"><div><label class="af-lbl">آخر موعد للتسليم (اختياري)</label><input type="datetime-local" class="note-input" id="pjDeadline" value="${b ? pjDT(b.deadline) : ''}"></div></div>
@@ -5132,11 +5132,7 @@ async function pjRender() {
         <button class="btn btn-sm btn-soft" onclick="pjReset()" title="يبطل الرابط القديم فوراً"><i class="fa-solid fa-rotate"></i> تغيير الرابط</button></div><div id="pjQR"></div></div>`;
     const indiv = b.per_student;
     let units = indiv ? c.students.map((s, i) => ({ name: s.name, students: [s.name], no: i + 1, i })) : c.groups.map((g, k) => Object.assign({ k }, g));
-    // الطلاب يختارون مجموعتهم: كل الخانات المرقمة تظهر، حتى الفارغة منها
-    if (!indiv && b.self_groups) {
-        for (let n = 1; n <= b.self_groups; n++) if (!units.some(u => u.name === 'المجموعة ' + n)) units.push({ name: 'المجموعة ' + n, students: [], k: -1 });
-        units.sort((x, y) => x.name.localeCompare(y.name, 'ar', { numeric: true }));
-    }
+    if (!indiv && b.self_groups) units.sort((x, y) => x.name.localeCompare(y.name, 'ar', { numeric: true }));
     const freeN = b.self_groups ? c.students.filter(s => !c.groups.some(g => g.students.includes(s.name))).length : 0;
     const groups = units.map((g, k) => {
         const its = pjGroupItems(g.name), files = its.filter(i => i.kind === 'file'), sz = files.reduce((a, i) => a + i.size, 0);
@@ -5147,8 +5143,8 @@ async function pjRender() {
             <div class="af-acts">${its.length ? `<button class="btn btn-sm btn-soft" onclick="${indiv ? `pjOpenGroup(-1, ${esc(JSON.stringify(g.name))})` : (g.k >= 0 ? `pjOpenGroup(${g.k})` : `pjOpenGroup(-1, ${esc(JSON.stringify(g.name))})`)}"><i class="fa-regular fa-folder-open"></i> الملفات</button>` : ''}${indiv || g.students.length ? `<button class="btn btn-sm btn-primary" onclick="${indiv ? `afEvaluate([${g.i}])` : `pjEval(${g.k})`}"><i class="fa-solid fa-clipboard-check"></i> تقييم</button>` : ''}</div></div></div>`;
     }).join('');
     const orphan = [...new Set(pjItems.map(i => i.group))].filter(n => !units.some(g => g.name === n));
-    body.innerHTML = link + `<div class="af-card-head" style="margin:14px 0 8px"><b>${indiv ? 'الطلاب' : 'المجموعات'} · سلّم ${units.filter(g => pjGroupItems(g.name).length).length} من ${units.length}</b><span class="card-sub">${b.self_groups ? `لم ينضم بعد: ${freeN} طالباً · ` : ''}المساحة المستخدمة: ${pjSize(total)}</span></div>`
-        + (groups || (indiv || b.self_groups ? '' : '<div class="hint">لا توجد مجموعات. وزّع الطلاب من تبويب «المجموعات»، أو اختر التسليم الفردي من الإعدادات أدناه.</div>'))
+    body.innerHTML = link + `<div class="af-card-head" style="margin:14px 0 8px"><b>${indiv ? 'الطلاب' : 'المجموعات'} · سلّم ${units.filter(g => pjGroupItems(g.name).length).length} من ${units.length}</b><span class="card-sub">${b.self_groups ? `لم يُسجَّل في مجموعة بعد: ${freeN} طالباً · ` : ''}المساحة المستخدمة: ${pjSize(total)}</span></div>`
+        + (groups || (b.self_groups ? '<div class="hint">لم تُسجَّل أي مجموعة بعد. تتكون المجموعات هنا عندما يحدد الطالب الرافع أسماء زملائه.</div>' : indiv ? '' : '<div class="hint">لا توجد مجموعات. وزّع الطلاب من تبويب «المجموعات»، أو اختر التسليم الفردي من الإعدادات أدناه.</div>'))
         + (orphan.length ? `<div class="hint">ملفات بأسماء لم تعد في ${indiv ? 'الشعبة' : 'المجموعات'} (من تسليم سابق): ${orphan.map(n => `<button class="btn btn-sm btn-soft" onclick="pjOpenGroup(-1, ${esc(JSON.stringify(n))})">${esc(n)}</button>`).join(' ')}</div>` : '')
         + `<div class="btn-row" style="margin:12px 0">${pjItems.length ? `<button class="btn btn-soft" onclick="pjZip(null)"><i class="fa-solid fa-file-zipper"></i> تنزيل كل المشاريع ZIP</button><button class="btn btn-danger" onclick="pjClear()"><i class="fa-solid fa-trash"></i> حذف كل ملفات المشروع</button>` : ''}</div>` + settings;
 }
@@ -5158,9 +5154,8 @@ async function pjSave() {
     if (dl && dl < Date.now() / 1000 && !confirm('الموعد المختار في الماضي، فلن يُقبل إلا التسليم المتأخر' + (v('pjLate').checked ? '' : ' (وهو غير مسموح الآن)') + '. متابعة؟')) return;
     try {
         const mode = document.querySelector('#pjMode .on').dataset.v, per = mode === 'one';
-        const N = mode === 'self' ? parseInt(toLatinDigits(v('pjN').value)) : 0, M = mode === 'self' && v('pjMax').value.trim() ? parseInt(toLatinDigits(v('pjMax').value)) : 0;
-        if (mode === 'groups' && !afCls.groups.length) return alert('⚠️ لا توجد مجموعات في هذه الشعبة. وزّعها من تبويب «المجموعات»، أو اختر «الطلاب يختارون مجموعتهم».');
-        if (mode === 'self' && (!(N >= 1) || N > 40)) return alert('⚠️ عدد المجموعات بين 1 و 40.');
+        const N = mode === 'self' ? 1 : 0, M = mode === 'self' && v('pjMax').value.trim() ? parseInt(toLatinDigits(v('pjMax').value)) : 0;
+        if (mode === 'groups' && !afCls.groups.length) return alert('⚠️ لا توجد مجموعات في هذه الشعبة. وزّعها من تبويب «المجموعات»، أو اختر «الطالب يحدد زملاءه عند الرفع».');
         if (mode === 'self' && (isNaN(M) || M < 0 || M > 50)) return alert('⚠️ أقصى عدد للمجموعة بين 1 و 50، أو اتركه فارغاً.');
         if (pjBox && pjBox.per_student !== per && pjItems.length && !confirm('تغيير طريقة التسليم بعد وصول ملفات: تبقى الملفات السابقة وتظهر تحت «تسليم سابق». متابعة؟')) return;
         const d = await afPost('proj_save_box', { per_student: per, self_groups: N, group_max: M, form_id: afCls.form.id, grade: afCls.grade, section: afCls.section, title: v('pjTitle').value.trim(), instructions: v('pjInstr').value.trim(), deadline: dl, late_ok: v('pjLate').checked, show_criteria: v('pjCrit').checked, is_open: v('pjOpen').checked });
@@ -5176,8 +5171,8 @@ function pjSetMode(btn) {
     const v = btn.dataset.v, h = document.getElementById('pjModeHint');
     document.getElementById('pjSelf').style.display = v === 'self' ? '' : 'none';
     if (h) h.innerText = v === 'one' ? 'يختار الطالب اسمه من كشف الشعبة ويرفع مشروعه وحده، ويُقيَّم وحده.'
-        : v === 'self' ? 'يختار الطالب رقم مجموعته ثم اسمه، فتتكون المجموعات تلقائياً ممن انضم. وتظهر لك في تبويب «المجموعات» جاهزة للتقييم، ويمكنك نقل طالب أخطأ.'
-        : (afCls.groups.length ? `يختار الطالب مجموعته ثم اسمه من المجموعات التي وزعتها (${afCls.groups.length}).` : '⚠️ لا توجد مجموعات بعد: وزّعها من تبويب «المجموعات»، أو اختر «الطلاب يختارون مجموعتهم».');
+        : v === 'self' ? 'لا تحتاج إلى توزيع: الطالب الذي يرفع المشروع يختار اسمه وأسماء زملائه، فتتكون مجموعتهم تلقائياً وتظهر لك في تبويب «المجموعات» جاهزة للتقييم كمجموعة. ويمكنك إزالة اسم أُضيف بالخطأ.'
+        : (afCls.groups.length ? `يختار الطالب مجموعته ثم اسمه من المجموعات التي وزعتها (${afCls.groups.length}).` : '⚠️ لا توجد مجموعات بعد: وزّعها من تبويب «المجموعات»، أو اختر «الطالب يحدد زملاءه عند الرفع».');
 }
 function pjCopy() { const u = pjURL(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('✅ تم نسخ الرابط.')).catch(() => prompt('انسخ الرابط:', u)); }
 function pjQR() {
