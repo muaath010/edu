@@ -1112,13 +1112,13 @@ body.dark-mode .folder-card { background: linear-gradient(180deg, #3a2f12, var(-
         </div>
         <button id="btnAddStudents" onclick="saveStudentsToCloud()" class="btn btn-primary btn-lg btn-block" style="margin-bottom:10px;"><i class="fa-solid fa-plus"></i> إضافة وحفظ في السحابة</button>
         <div id="mgrMoveBox" class="panel mgr-move" hidden>
-            <b><i class="fa-solid fa-arrow-down-1-9" style="color:var(--brand)"></i> تغيير رقم طالب في السجل</b>
+            <b><i class="fa-solid fa-user-pen" style="color:var(--brand)"></i> تعديل طالب: تغيير رقمه أو حذفه</b>
             <div class="row" style="margin-top:8px;">
                 <select id="mgrMoveName" class="note-input" style="flex:3;" aria-label="الطالب"></select>
                 <input type="text" inputmode="numeric" id="mgrMoveTo" class="note-input" style="flex:1; min-width:90px;" placeholder="الرقم الجديد" aria-label="الرقم الجديد">
             </div>
-            <button class="btn btn-soft btn-block" id="btnMoveStudent" onclick="moveStudent()"><i class="fa-solid fa-check"></i> تطبيق الترتيب</button>
-            <div class="card-sub" style="margin-top:6px;">الدرجات والنقاط والمخالفات لا تتغير، يتغير الرقم فقط.</div>
+            <div class="btn-row"><button class="btn btn-soft" id="btnMoveStudent" onclick="moveStudent()"><i class="fa-solid fa-arrow-down-1-9"></i> تغيير الرقم</button><button class="btn btn-danger" id="btnDelStudent" onclick="deleteStudent()"><i class="fa-solid fa-user-minus"></i> حذف الطالب</button></div>
+            <div class="card-sub" style="margin-top:6px;">تغيير الرقم لا يمس الدرجات. الحذف نهائي ويشمل درجات الطالب.</div>
         </div>
         <button id="btnDeleteSection" onclick="deleteSectionFromCloud()" class="btn btn-danger btn-block"><i class="fa-regular fa-trash-can"></i> حذف هذا الصف والشعبة بالكامل</button>
     </div>
@@ -2068,10 +2068,14 @@ function mgrRefresh() {
     const box = document.getElementById('mgrPosBox'), prev = document.getElementById('mgrPreview');
     box.hidden = !cur.length;
     const mv = document.getElementById('mgrMoveBox'), sel = document.getElementById('mgrMoveName');
-    mv.hidden = cur.length < 2;
+    mv.hidden = !cur.length;
+    document.getElementById('btnMoveStudent').disabled = cur.length < 2;
+    document.getElementById('mgrMoveTo').disabled = cur.length < 2;
     if (cur.length && sel.dataset.k !== g + '|' + s + '|' + cur.length) {
         sel.dataset.k = g + '|' + s + '|' + cur.length;
+        const was = sel.value;
         sel.innerHTML = cur.map((n, i) => `<option value="${esc(n)}">${i + 1}. ${esc(n)}</option>`).join('');
+        if (cur.includes(was)) sel.value = was;
     }
     if (!cur.length) return;
     const raw = toLatinDigits(document.getElementById('mgrPos').value.trim()), pos = parseInt(raw);
@@ -2099,6 +2103,32 @@ function moveStudent() {
         alert(`✅ أصبح «${name}» رقم ${to} في السجل.`);
         isDirty = false; location.reload();
     }).catch(() => alert('❌ خطأ في الاتصال بالخادم.')).finally(() => { btn.disabled = false; });
+}
+function deleteStudent() {
+    const g = document.getElementById('mgrGrade').value.trim(), s = document.getElementById('mgrSection').value.trim();
+    const cur = (studentsData[g] || {})[s] || [], name = document.getElementById('mgrMoveName').value, no = cur.indexOf(name) + 1;
+    if (!no) return;
+    // ملخص ما سيُحذف إذا كانت شعبته مفتوحة
+    let info = '';
+    if (g === lastClass.g && s === lastClass.s) {
+        const r = readRow(currentNameList.indexOf(name)), filled = Object.values(r.grades).filter(v => v !== null).length;
+        info = `\n\nسيُحذف معه: ${filled} درجة مرصودة، و${r.interaction} نقطة تحفيز، و${r.violation} مخالفة، وسجل سلوكه، وتقييماته في استمارات التقييم.`;
+    } else info = '\n\nسيُحذف معه: درجاته ونقاطه ومخالفاته وسجل سلوكه وتقييماته في استمارات التقييم.';
+    if (!confirm(`⚠️ حذف الطالب «${name}» (رقم ${no}) من الصف ${g} شعبة ${s} نهائياً؟${info}\n\nلا يمكن التراجع. يتقدم رقم كل طالب بعده رقماً واحداً.\nإجاباته في الاختبارات تبقى في «استلام الإجابات».`)) return;
+    const typed = prompt(`للتأكيد اكتب رقم الطالب في السجل (${no}):`);
+    if (typed === null) return;
+    if (toLatinDigits(typed.trim()) !== String(no)) return alert('❌ الرقم غير مطابق، لم يُحذف الطالب.');
+    const btn = document.getElementById('btnDelStudent'); btn.disabled = true;
+    const go = () => fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'manage_students', sub_action: 'delete_student', grade: g, section: s, name }) })
+    .then(r => r.json()).then(d => {
+        if (d.status !== 'success') return alert('❌ ' + (d.message || 'تعذر حذف الطالب.'));
+        localStorage.setItem('last_class', g + '|' + s);
+        alert(`✅ تم حذف «${name}» من الشعبة.`);
+        isDirty = false; location.reload();
+    }).catch(() => alert('❌ خطأ في الاتصال بالخادم.')).finally(() => { btn.disabled = false; });
+    // نحفظ الكشف أولاً حتى لا يعيد الحفظ التلقائي درجات الطالب المحذوف أو يضيع تعديلات الآخرين
+    if (isDirty) saveSheet({ flush: true }).then(ok => ok ? go() : (btn.disabled = false, alert('❌ تعذر حفظ الكشف أولاً، لم يُحذف الطالب.')));
+    else go();
 }
 function saveStudentsToCloud() {
     const grade = document.getElementById("mgrGrade").value.trim();
