@@ -44,6 +44,8 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--b
 .members { display: flex; flex-wrap: wrap; gap: 6px; }
 .member { border: 1.5px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 800; cursor: pointer; }
 .member.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+.mate { font-weight: 700; padding: 6px 12px; }
+.mate.on { background: var(--accent, #0f9d76); border-color: var(--accent, #0f9d76); color: #fff; }
 .drop { border: 2.5px dashed var(--brand-100); border-radius: 20px; padding: 22px 14px; text-align: center; background: var(--brand-50); margin-top: 14px; transition: .2s; }
 .drop.drag { border-color: var(--brand); background: #d4f0f3; transform: scale(1.01); }
 .drop .big { font-size: 40px; } .drop b { display: block; font-size: 17px; margin: 4px 0 10px; }
@@ -72,7 +74,7 @@ select:focus, input:focus, textarea:focus { outline: none; border-color: var(--b
 const SCRIPT_URL = 'https://darkslateblue-wren-226762.hostingersite.com/api.php';
 const KEY = new URLSearchParams(location.search).get('k') || '';
 const CHUNK = 8 * 1024 * 1024;
-let D = null, box = null, group = null, student = null, queue = [], active = 0, batch = null, batchCount = 0, lastPick = {};
+let D = null, box = null, group = null, student = null, queue = [], active = 0, batch = null, batchCount = 0, lastPick = {}, joinMe = '', mates = [];
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const trim0 = n => String(+n);
@@ -115,8 +117,8 @@ function render() {
         else h += `<label class="l" for="sGroup">2) مجموعتك</label><select id="sGroup" onchange="pickGroup(this.value)"><option value="">اختر مجموعتك</option>${box.groups.map((g, i) => `<option value="${i}"${group && g.name === group.name ? ' selected' : ''}>${esc(g.name)} (${g.items.length ? 'سلّمت ✓' : 'لم تسلّم'})</option>`).join('')}</select>`;
     }
     if (box && group) {
-        if (!box.individual) h += `<label class="l">3) اسمك</label>${group.students.length ? `<div class="members">${group.students.map((n, i) => `<button class="member${n === student ? ' on' : ''}" onclick="pickStudent(${i})">${esc(n)}</button>`).join('')}</div>` : ''}`
-            + (box.self && !student && box.state !== 'closed' && !(box.group_max && group.students.length >= box.group_max) ? `<div class="card"><h3>${group.students.length ? 'لست في القائمة؟ انضم إلى هذه المجموعة' : 'كن أول من ينضم إلى هذه المجموعة'}</h3><select id="sJoin"><option value="">اختر اسمك من الكشف</option>${box.free.map(n => `<option>${esc(n)}</option>`).join('')}</select><button class="btn btn-accent" style="margin-top:8px;width:100%" onclick="joinGroup()">➕ انضمام إلى ${esc(group.name)}</button><div class="muted" style="margin-top:6px">لا يظهر اسمك؟ أنت منضم لمجموعة أخرى. راجع معلمك إذا أخطأت.</div></div>` : '');
+        if (!box.individual) h += `<label class="l">3) ${box.self && !group.students.length ? 'الأعضاء' : 'اسمك'}</label>${group.students.length ? `<div class="members">${group.students.map((n, i) => `<button class="member${n === student ? ' on' : ''}" onclick="pickStudent(${i})">${esc(n)}</button>`).join('')}</div>` : ''}`
+            + (box.self && !student && box.state !== 'closed' && !(box.group_max && group.students.length >= box.group_max) ? joinHTML() : '');
         const closed = box.state === 'closed', graded = group.graded;
         if (graded) h += `<div class="err-box">✅ تم تقييم ${box.individual ? 'مشروعك' : 'مشروع مجموعتكم'}، ولا يمكن إضافة ملفات بعد الآن.</div>`;
         else if (closed) h += `<div class="err-box">⛔ انتهى موعد التسليم وأُغلق الاستلام.</div>`;
@@ -135,6 +137,25 @@ function render() {
     if ($('drop')) setupDrop();
     if (!('webkitdirectory' in document.createElement('input')) && $('btnDir')) $('btnDir').classList.add('hide');
     drawQueue();
+}
+function joinHTML() {
+    const room = box.group_max ? box.group_max - group.students.length : 99;
+    const others = box.free.filter(n => n !== joinMe);
+    mates = mates.filter(n => others.includes(n));
+    let h = `<div class="card"><h3>${group.students.length ? 'لست في القائمة؟ انضم إلى هذه المجموعة' : 'كن أول من ينضم إلى هذه المجموعة'}</h3>
+        <label class="l" for="sJoin" style="margin-top:0">اسمك</label><select id="sJoin" onchange="joinMe=this.value;render()"><option value="">اختر اسمك من الكشف</option>${box.free.map(n => `<option${n === joinMe ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+    if (joinMe && room > 1 && others.length) h += `<label class="l">زملاؤك في المجموعة (اختياري)${box.group_max ? ` · يمكنك اختيار ${room - 1}` : ''}</label>
+        <div class="members">${others.map(n => `<button class="member mate${mates.includes(n) ? ' on' : ''}" onclick="toggleMate(this.dataset.n)" data-n="${esc(n)}">${mates.includes(n) ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div>`;
+    h += `<button class="btn btn-accent" style="margin-top:10px;width:100%" onclick="joinGroup()">➕ انضمام إلى ${esc(group.name)}${mates.length ? ` (${mates.length + 1} طلاب)` : ''}</button>
+        <div class="muted" style="margin-top:6px">لا يظهر اسم؟ صاحبه منضم لمجموعة أخرى. راجع معلمك إذا حدث خطأ.</div></div>`;
+    return h;
+}
+function toggleMate(n) {
+    const room = box.group_max ? box.group_max - group.students.length - 1 : 99;
+    if (mates.includes(n)) mates = mates.filter(x => x !== n);
+    else if (mates.length >= room) return alert(`⚠️ المجموعة تتسع لـ ${room} زملاء فقط.`);
+    else mates.push(n);
+    render();
 }
 function filesHTML() {
     if (!group.items.length) return '<div class="muted">لم تُرفع ملفات بعد.</div>';
@@ -159,15 +180,17 @@ function tick() {
 setInterval(tick, 1000);
 function toggle(id) { $(id).classList.toggle('hide'); }
 function pickBox(v) { if (!busyOk()) { $('sBox').value = box ? box.id : ''; return; } box = D.boxes.find(b => b.id == v) || null; group = null; student = null; remember(); render(); }
-function pickGroup(v) { if (!busyOk()) return render(); group = box.groups[+v] || null; student = null; remember(); render(); }
+function pickGroup(v) { if (!busyOk()) return render(); joinMe = ''; mates = []; group = box.groups[+v] || null; student = null; remember(); render(); }
 function pickSelf(v) { if (!busyOk()) return render(); group = box.groups[+v] || null; student = group ? group.name : null; remember(); render(); }
 async function joinGroup() {
-    const name = $('sJoin').value;
+    const name = joinMe;
     if (!name) return alert('⚠️ اختر اسمك أولاً.');
-    if (!confirm(`انضمام «${name}» إلى ${group.name}؟\nلا يمكنك تغيير مجموعتك بعد ذلك إلا عن طريق المعلم.`)) return;
+    const all = [name, ...mates];
+    if (!confirm(`انضمام إلى ${group.name}:\n• ${all.join('\n• ')}\n\nلا يمكن تغيير المجموعة بعد ذلك إلا عن طريق المعلم.`)) return;
     try {
-        const r = await post('proj_join', { box: box.id, group: group.name, student: name });
+        const r = await post('proj_join', { box: box.id, group: group.name, student: name, students: all });
         if (r.status !== 'success') { alert('⚠️ ' + (r.message || 'تعذر الانضمام')); return load(true); }
+        joinMe = ''; mates = [];
         student = name; remember(); await load(true); student = name; render();
     } catch (e) { alert('❌ تعذر الاتصال، حاول مرة أخرى.'); }
 }
