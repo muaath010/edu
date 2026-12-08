@@ -125,6 +125,19 @@ a { color: var(--brand); }
 .reinf-card .rank-chip { margin-inline-start: auto; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
 .leader-row.viol .leader-score { color: var(--bad-ink); }
 .leader-row .leader-sub { font-size: 12px; color: var(--ink-3); font-weight: 700; }
+/* استلام المشاريع */
+.pj-set .st-chip { display: flex; margin-top: 8px; width: fit-content; }
+.pj-set .row > div { flex: 1; } .pj-set .note-input { margin: 0; }
+.pj-url { background: var(--surface); border: 1px dashed var(--line-2); border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+.pj-link .btn-row > .btn { flex: 1 1 auto; } .pj-qr { text-align: center; margin-top: 12px; } .pj-qr svg { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 12px; }
+.pj-files { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.pj-file { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 10px; }
+.pj-ico { font-size: 20px; } .pj-path { font-weight: 800; overflow-wrap: anywhere; } .pj-note { white-space: pre-wrap; font-weight: 700; }
+.pj-prev { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 12px; background: var(--surface-2); }
+.pj-prev img, .pj-prev video { display: block; max-width: 100%; max-height: 70vh; margin: 10px auto 0; border-radius: 10px; }
+.pj-prev iframe { width: 100%; height: 70vh; border: 0; border-radius: 10px; margin-top: 10px; background: #fff; } .pj-prev audio { width: 100%; margin-top: 10px; }
+.pj-code { max-height: 60vh; overflow: auto; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.6; margin: 10px 0 0; white-space: pre; text-align: left; }
+.pj-eval summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; list-style: none; }
 /* استمارات التقييم */
 .af-lbl { display: block; font-weight: 900; font-size: 14px; margin: 16px 0 6px; color: var(--ink); }
 .af-card, .af-group { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
@@ -4622,7 +4635,7 @@ async function afList() {
     afView = 'list'; afDirty = false; afEd = afEv = null;
     afTitle('استمارات التقييم', 'معاييرك ودرجاتها، والمرجع الأساسي لدرجة النشاط أو المشروع');
     afLoading();
-    try { if (isDirty) await saveSheet({ flush: true }); await afLoad(); } catch (e) { afBody().innerHTML = `<div class="empty-state" style="color:var(--bad-ink)"><i class="fa-solid fa-wifi"></i>${esc(e.message === 'Failed to fetch' ? 'تعذر الاتصال بالخادم.' : e.message)}<br><button class="btn btn-soft" style="margin-top:12px" onclick="afList()">إعادة المحاولة</button></div>`; return; }
+    try { if (isDirty) await saveSheet({ flush: true }); await Promise.all([afLoad(), pjLoadList()]); } catch (e) { afBody().innerHTML = `<div class="empty-state" style="color:var(--bad-ink)"><i class="fa-solid fa-wifi"></i>${esc(e.message === 'Failed to fetch' ? 'تعذر الاتصال بالخادم.' : e.message)}<br><button class="btn btn-soft" style="margin-top:12px" onclick="afList()">إعادة المحاولة</button></div>`; return; }
     const cards = afForms.map(f => `<div class="af-card">
         <div class="af-card-head"><div style="min-width:0"><b class="af-name">${esc(f.name)}</b><span class="card-sub">${afCnt(f.spec.criteria.length)} · من ${afF(f.spec.total)} · ${f.spec.mode === 'lvl' ? 'مستويات' : 'درجات رقمية'}</span></div>
             <div class="af-acts">
@@ -4634,7 +4647,7 @@ async function afList() {
             const c = afClasses.find(x => x.grade === l.grade && x.section === l.section), col = c && l.col ? afSchemaOf(c).find(x => String(x.id) === String(l.col)) : null;
             const rest = l.students - l.done - l.absent, pct = l.students ? Math.round((l.done + l.absent) / l.students * 100) : 0;
             return `<button class="af-link" onclick="afOpenClass(${f.id}, ${esc(JSON.stringify(l.grade))}, ${esc(JSON.stringify(l.section))})"><span class="af-link-t"><b>${esc(afClsName(l))}</b><small>${col ? '🔒 ' + esc(col.name) : 'غير مربوطة بالكشف'}</small></span>
-                <span class="af-prog"><span style="width:${pct}%"></span></span><span class="af-link-n">قُيّم ${l.done} من ${l.students}${l.absent ? ` · غائب ${l.absent}` : ''}${rest <= 0 ? ' ✅' : ''}</span></button>`;
+                <span class="af-prog"><span style="width:${pct}%"></span></span><span class="af-link-n">قُيّم ${l.done} من ${l.students}${l.absent ? ` · غائب ${l.absent}` : ''}${rest <= 0 ? ' ✅' : ''}${pjBadge(f.id, l.grade, l.section)}</span></button>`;
         }).join('') || '<span class="card-sub">لا توجد شعب.</span>'}</div></div>`).join('');
     afBody().innerHTML = `<button class="btn btn-accent btn-lg btn-block" style="margin-bottom:14px" onclick="afEdit(0)"><i class="fa-solid fa-plus"></i> استمارة جديدة</button>` +
         (cards || `<div class="empty-state"><i class="fa-solid fa-clipboard-check"></i>لا توجد استمارات بعد.<br><small>أنشئ استمارة بمعاييرك، ثم قيّم طلابك مباشرة بعد التنفيذ.</small></div>`);
@@ -4805,8 +4818,9 @@ function afRenderCls() {
         <button class="btn btn-sm btn-soft" onclick="afPrintBlank()"><i class="fa-regular fa-file"></i> استمارة فارغة</button>
         <button class="btn btn-sm btn-good" onclick="afExcel()"><i class="fa-solid fa-file-excel"></i> إكسل</button></div>
         <div class="af-progress"><b>قُيّم ${n('done')} من ${c.students.length}</b><span class="af-prog"><span style="width:${pct}%"></span></span></div>
-        <div class="seg af-tabs"><button class="${c.tab === 'students' ? 'on' : ''}" onclick="afCls.tab='students'; afRenderCls()">الطلاب</button><button class="${c.tab === 'groups' ? 'on' : ''}" onclick="afCls.tab='groups'; afRenderCls()">المجموعات (${c.groups.length})</button></div>`;
+        <div class="seg af-tabs"><button class="${c.tab === 'students' ? 'on' : ''}" onclick="afCls.tab='students'; afRenderCls()">الطلاب</button><button class="${c.tab === 'groups' ? 'on' : ''}" onclick="afCls.tab='groups'; afRenderCls()">المجموعات (${c.groups.length})</button><button class="${c.tab === 'proj' ? 'on' : ''}" onclick="afCls.tab='proj'; afRenderCls()">📥 استلام المشاريع</button></div>`;
     if (c.tab === 'groups') { afBody().innerHTML = head + afGroupsHTML(); return; }
+    if (c.tab === 'proj') { afBody().innerHTML = head + '<div id="afProj"></div>'; pjRender(); return; }
     const list = c.students.map((s, i) => [s, i]).filter(([s]) => c.filter === 'all' || (c.filter === 'todo' ? ['none', 'draft'].includes(afStatus(s)) : afStatus(s) === c.filter));
     afBody().innerHTML = head + `<div class="seg af-filter">${[['all', 'الكل'], ['todo', 'لم يُقيّم'], ['done', 'قُيّم'], ['absent', 'غائب']].map(([k, t]) => `<button class="${c.filter === k ? 'on' : ''}" onclick="afCls.filter='${k}'; afRenderCls()">${t} (${n(k)})</button>`).join('')}</div>
         <div class="af-list">${list.map(([s, i]) => `<button class="af-stu" onclick="afEvaluate([${i}])"><span class="reg-no">${i + 1}</span><span class="af-stu-n">${esc(s.name)}</span><span class="af-stu-s">${afCellHTML(s)}</span></button>`).join('') || '<div class="empty-state">لا يوجد طلاب في هذا التصنيف.</div>'}</div>`;
@@ -4840,6 +4854,8 @@ function afEvalGroup(k) {
     const g = afCls.groups[k], ids = g.students.map(n => afCls.students.findIndex(s => s.name === n)).filter(i => i >= 0);
     if (!ids.length) return alert('⚠️ لا يوجد طلاب في هذه المجموعة.');
     afEvaluate(ids, g.name);
+    // ملفات مشروع المجموعة تظهر فوق المعايير (إن كان الاستلام مفعلاً)
+    if (!pjMatch()) pjLoad().then(() => { if (afView === 'eval' && afEv && afEv.group === g.name && pjMatch()) afRenderEv(); }).catch(() => {});
 }
 
 // ---------- شاشة التقييم ----------
@@ -4869,6 +4885,7 @@ function afRenderEv() {
     afTitle(c.form.name, afClsName(c));
     const who = ev.group ? `<div class="af-who"><b>${esc(ev.group)}</b><span class="card-sub">يُطبق التقييم على المحددين فقط. ألغِ تحديد الغائب.</span><div class="af-pick">${ev.ids.map(k => `<label class="st-chip"><input type="checkbox" ${ev.on.has(k) ? 'checked' : ''} onchange="this.checked ? afEv.on.add(${k}) : afEv.on.delete(${k}); afDirty=true"><span class="reg-no">${k + 1}</span>${esc(shortName(c.students[k].name))} ${afCellHTML(c.students[k])}</label>`).join('')}</div></div>`
         : `<div class="af-who"><span class="reg-no" style="font-size:15px">${i + 1}</span><b>${esc(s.name)}</b> ${afCellHTML(s)}</div>`;
+    const projPanel = ev.group && pjMatch() && pjGroupItems(ev.group).length ? `<details class="panel pj-eval" open><summary><b>📦 مشروع المجموعة (${pjGroupItems(ev.group).length})</b> <button class="btn btn-sm btn-soft" onclick="event.preventDefault(); pjZip(${esc(JSON.stringify(ev.group))})"><i class="fa-solid fa-file-zipper"></i> ZIP</button></summary>${pjFilesHTML(ev.group, false)}<div id="afProjEval"></div></details>` : '';
     const crit = spec.criteria.map((k, n) => {
         const v = ev.scores[k.id], ka = esc(JSON.stringify(k.id));
         let ctl;
@@ -4882,7 +4899,7 @@ function afRenderEv() {
     const prevDetails = oldVer ? `<div class="hint">قُيّم هذا الطالب بمعايير سابقة: <b>${afF(e.total)} من ${afF(e.max)}</b> (${e.spec.criteria.map(k => { const v = e.scores[k.id]; return `${esc(k.name)}: ${afF(e.spec.mode === 'lvl' ? k.scores[v] : v)}`; }).join('، ')}). تبقى درجته كما هي ما لم تحفظ تقييماً جديداً.</div>` : '';
     const manual = !ev.group && c.col && !done && s.grade !== null && s.grade !== undefined ? `<div class="hint">في عمود «${esc(c.col.name)}» درجة مرصودة سابقاً لهذا الطالب: <b>${afF(s.grade)}</b>. ستُسأل قبل استبدالها.</div>` : '';
     afBody().innerHTML = `<div class="af-nav"><button class="btn btn-sm btn-soft" onclick="if (afLeaveOk()) { afDirty = false; afRenderCls(); }"><i class="fa-solid fa-arrow-right"></i> قائمة الطلاب</button><span>${ev.group ? '' : `<button class="btn btn-sm btn-soft" onclick="afGo(-1)" ${i ? '' : 'disabled'} title="السابق"><i class="fa-solid fa-chevron-right"></i></button><button class="btn btn-sm btn-soft" onclick="afGo(1)" ${i < c.students.length - 1 ? '' : 'disabled'} title="التالي"><i class="fa-solid fa-chevron-left"></i></button>`}</span></div>
-        ${who}${prevDetails}${manual}${crit}
+        ${who}${projPanel}${prevDetails}${manual}${crit}
         <label class="af-lbl">ملاحظة (اختيارية)</label><textarea class="note-input" maxlength="500" rows="2" style="min-height:56px" oninput="afEv.note=this.value; afDirty=true">${esc(ev.note)}</textarea>
         <div class="af-sum"><div>المجموع <b class="num" id="afSum"></b></div><div id="afCol"></div></div>
         <div class="btn-row"><button class="btn btn-accent btn-lg" id="afDone" onclick="afSaveEval('done')"><i class="fa-solid fa-check"></i> ${ev.group ? 'اعتماد تقييم المجموعة' : 'اعتماد والتالي'}</button></div>
@@ -4940,7 +4957,7 @@ async function afSaveEval(status) {
         d.saved.forEach(x => { const s = c.students.find(y => y.name === x.name); if (s) s.grade = x.grade; afSyncCell(x.name, d.col, x.grade); });
         afDirty = false;
         toast(status === 'done' ? `✅ تم اعتماد التقييم${c.col ? ' ونقل الدرجة إلى الكشف' : ''}.` : status === 'draft' ? '✅ حُفظت المسودة، ولم تنتقل الدرجة إلى الكشف.' : '✅ سُجّل غائباً.');
-        if (ev.group) { c.tab = 'groups'; return afRenderCls(); }
+        if (ev.group) { if (c.tab !== 'proj') c.tab = 'groups'; return afRenderCls(); }
         // التالي الذي لم يُقيّم بعد
         const n = c.students.length; let nx = -1;
         for (let k = 1; k < n; k++) { const j = (ids[0] + k) % n; if (['none', 'draft'].includes(afStatus(c.students[j]))) { nx = j; break; } }
@@ -5033,6 +5050,173 @@ function afExcel() {
     XLSX.utils.book_append_sheet(wb, ws, `صف ${c.grade}-${c.section}`.replace(/[\\\/?*\[\]:]/g, '-').slice(0, 30));
     XLSX.writeFile(wb, `استمارة_${c.form.name.replace(/[\\\/:*?"<>|]/g, '-')}_${c.grade}-${c.section}.xlsx`);
     toast('✅ تم تصدير الاستمارة إلى إكسل.');
+}
+
+
+// =====================================================================
+//  استلام المشاريع (تبويب داخل شعبة الاستمارة)
+// =====================================================================
+let pjKey = null, pjBox = null, pjItems = [], pjList = [];
+const pjSize = b => b < 1024 ? b + ' بايت' : b < 1048576 ? Math.round(b / 1024) + ' ك.ب' : b < 1073741824 ? (b / 1048576).toFixed(1) + ' م.ب' : (b / 1073741824).toFixed(2) + ' ج.ب';
+const pjIcon = p => fileIcon(p);
+function pjURL() {
+    let base;
+    try { base = new URL('project.html', location.href).href.split('?')[0]; } catch (e) { base = 'project.html'; }
+    return base + '?k=' + pjKey;
+}
+async function pjEnsureKey(reset) {
+    const d = await afPost('proj_key', reset ? { reset: true } : {});
+    if (d.status !== 'success') throw new Error(d.message);
+    pjKey = d.key;
+}
+async function pjLoadList() {
+    try { const d = await afPost('proj_list', {}); pjList = d.status === 'success' ? d.boxes : []; } catch (e) { pjList = []; }
+}
+function pjBadge(formId, grade, section) {
+    const b = pjList.find(x => x.form_id === formId && x.grade === grade && x.section === section);
+    if (!b) return '';
+    return ` · 📥 ${b.groups_in} سلّمت${b.fresh ? ` <span class="badge b-bad">${b.fresh} جديد</span>` : ''}`;
+}
+async function pjLoad() {
+    const c = afCls;
+    const [d] = await Promise.all([afPost('proj_box', { form_id: c.form.id, grade: c.grade, section: c.section }), pjKey ? null : pjEnsureKey()]);
+    if (d.status !== 'success') throw new Error(d.message);
+    pjBox = d.box; pjItems = d.items || []; pjBox && (pjBox.now = d.now, pjBox.key = pjClsKey());
+}
+const pjClsKey = () => afCls ? afCls.form.id + '|' + afCls.grade + '|' + afCls.section : '';
+const pjMatch = () => !!pjBox && pjBox.key === pjClsKey();
+function pjGroupItems(name) { return pjItems.filter(i => i.group === name); }
+function pjDT(ts) { if (!ts) return ''; const d = new Date(ts * 1000), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+async function pjRender() {
+    const c = afCls, body = document.getElementById('afProj'); if (!body) return;
+    body.innerHTML = '<div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i></div>';
+    try { await pjLoad(); } catch (e) { body.innerHTML = `<div class="empty-state" style="color:var(--bad-ink)">${esc(e.message === 'Failed to fetch' ? 'تعذر الاتصال بالخادم.' : e.message)}</div>`; return; }
+    const b = pjBox, st = { open: ['b-good', 'مفتوح'], late: ['b-warn', 'بعد الموعد (يقبل متأخراً)'], closed: ['b-bad', 'مغلق'] };
+    const settings = `<div class="panel pj-set"><b>${b ? '⚙️ إعدادات الاستلام' : '📥 تفعيل استلام المشاريع لهذه الشعبة'}</b>
+        <label class="af-lbl">عنوان المشروع كما يراه الطلاب</label><input class="note-input" id="pjTitle" maxlength="150" value="${esc(b ? b.title : c.form.name)}">
+        <label class="af-lbl">تعليمات للطلاب (اختياري)</label><textarea class="note-input" id="pjInstr" maxlength="3000" rows="3" placeholder="مثال: ارفعوا ملف العرض ومجلد البرنامج، وأضيفوا رابط الفيديو.">${esc(b ? b.instructions : '')}</textarea>
+        <div class="row"><div><label class="af-lbl">آخر موعد للتسليم (اختياري)</label><input type="datetime-local" class="note-input" id="pjDeadline" value="${b ? pjDT(b.deadline) : ''}"></div></div>
+        <label class="st-chip"><input type="checkbox" id="pjLate" ${!b || b.late_ok ? 'checked' : ''}> قبول التسليم بعد الموعد مع علامة «متأخر»</label>
+        <label class="st-chip"><input type="checkbox" id="pjCrit" ${!b || b.show_criteria ? 'checked' : ''}> عرض معايير التقييم للطلاب</label>
+        <label class="st-chip"><input type="checkbox" id="pjOpen" ${!b || b.is_open ? 'checked' : ''}> الاستلام مفتوح</label>
+        <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="pjSave()"><i class="fa-solid fa-floppy-disk"></i> ${b ? 'حفظ الإعدادات' : 'تفعيل الاستلام'}</button></div>`;
+    if (!b) { body.innerHTML = (c.groups.length ? '' : '<div class="hint">⚠️ وزّع طلاب الشعبة على مجموعات أولاً من تبويب «المجموعات»، فالطلاب يختارون مجموعتهم عند الرفع.</div>') + settings; return; }
+    const url = pjURL(), total = pjItems.reduce((a, i) => a + i.size, 0);
+    const link = `<div class="panel pj-link"><div class="af-card-head"><b>🔗 رابط التسليم العام <span class="badge ${st[b.state][0]}">${st[b.state][1]}</span></b><span class="card-sub">رابط واحد لكل مشاريعك وشعبك</span></div>
+        <div class="pj-url" dir="ltr">${esc(url)}</div>
+        <div class="btn-row"><button class="btn btn-sm btn-primary" onclick="pjCopy()"><i class="fa-regular fa-copy"></i> نسخ الرابط</button>
+        <a class="btn btn-sm btn-good" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('📤 رابط تسليم المشاريع:\n' + url)}"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+        <button class="btn btn-sm btn-soft" onclick="pjQR()"><i class="fa-solid fa-qrcode"></i> QR</button>
+        <button class="btn btn-sm btn-soft" onclick="pjReset()" title="يبطل الرابط القديم فوراً"><i class="fa-solid fa-rotate"></i> تغيير الرابط</button></div><div id="pjQR"></div></div>`;
+    const groups = c.groups.map((g, k) => {
+        const its = pjGroupItems(g.name), files = its.filter(i => i.kind === 'file'), sz = files.reduce((a, i) => a + i.size, 0);
+        const late = its.some(i => i.late), fresh = its.filter(i => i.ts > b.seen).length, last = its.length ? its[its.length - 1].ts : 0;
+        const graded = g.students.every(n => { const s = c.students.find(x => x.name === n); return s && s.eval && ['done', 'absent'].includes(s.eval.status); }) && g.students.some(n => { const s = c.students.find(x => x.name === n); return s && s.eval && s.eval.status === 'done'; });
+        return `<div class="af-group"><div class="af-card-head"><div><b>${esc(g.name)}</b> ${its.length ? `<span class="badge b-good">سلّمت</span>` : '<span class="badge b-muted">لم تسلّم</span>'}${late ? ' <span class="badge b-warn">متأخر</span>' : ''}${fresh ? ` <span class="badge b-bad">${fresh} جديد</span>` : ''}${graded ? ' <span class="badge b-good">✓ قُيّمت</span>' : ''}
+            <div class="card-sub">${its.length ? `${files.length} ملف · ${pjSize(sz)}${its.length > files.length ? ` · ${its.length - files.length} رابط/ملاحظة` : ''} · آخر تسليم ${afDate(last)}` : esc(g.students.map(n => shortName(n)).join('، '))}</div></div>
+            <div class="af-acts">${its.length ? `<button class="btn btn-sm btn-soft" onclick="pjOpenGroup(${k})"><i class="fa-regular fa-folder-open"></i> الملفات</button>` : ''}<button class="btn btn-sm btn-primary" onclick="pjEval(${k})"><i class="fa-solid fa-clipboard-check"></i> تقييم</button></div></div></div>`;
+    }).join('');
+    const orphan = [...new Set(pjItems.map(i => i.group))].filter(n => !c.groups.some(g => g.name === n));
+    body.innerHTML = link + `<div class="af-card-head" style="margin:14px 0 8px"><b>المجموعات · سلّمت ${c.groups.filter(g => pjGroupItems(g.name).length).length} من ${c.groups.length}</b><span class="card-sub">المساحة المستخدمة: ${pjSize(total)}</span></div>`
+        + (groups || '<div class="hint">لا توجد مجموعات. وزّع الطلاب من تبويب «المجموعات».</div>')
+        + (orphan.length ? `<div class="hint">ملفات لمجموعات لم تعد موجودة: ${orphan.map(n => `<button class="btn btn-sm btn-soft" onclick="pjOpenGroup(-1, ${esc(JSON.stringify(n))})">${esc(n)}</button>`).join(' ')}</div>` : '')
+        + `<div class="btn-row" style="margin:12px 0">${pjItems.length ? `<button class="btn btn-soft" onclick="pjZip(null)"><i class="fa-solid fa-file-zipper"></i> تنزيل كل المشاريع ZIP</button><button class="btn btn-danger" onclick="pjClear()"><i class="fa-solid fa-trash"></i> حذف كل ملفات المشروع</button>` : ''}</div>` + settings;
+}
+async function pjSave() {
+    const v = id => document.getElementById(id);
+    const dl = v('pjDeadline').value ? Math.floor(new Date(v('pjDeadline').value).getTime() / 1000) : null;
+    if (dl && dl < Date.now() / 1000 && !confirm('الموعد المختار في الماضي، فلن يُقبل إلا التسليم المتأخر' + (v('pjLate').checked ? '' : ' (وهو غير مسموح الآن)') + '. متابعة؟')) return;
+    try {
+        const d = await afPost('proj_save_box', { form_id: afCls.form.id, grade: afCls.grade, section: afCls.section, title: v('pjTitle').value.trim(), instructions: v('pjInstr').value.trim(), deadline: dl, late_ok: v('pjLate').checked, show_criteria: v('pjCrit').checked, is_open: v('pjOpen').checked });
+        if (d.status !== 'success') throw new Error(d.message);
+        toast('✅ تم حفظ إعدادات الاستلام.'); pjRender();
+    } catch (e) { afFail(e); }
+}
+function pjCopy() { const u = pjURL(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('✅ تم نسخ الرابط.')).catch(() => prompt('انسخ الرابط:', u)); }
+function pjQR() {
+    const box = document.getElementById('pjQR');
+    if (box.innerHTML) { box.innerHTML = ''; return; }
+    try { box.innerHTML = `<div class="pj-qr">${RS.qrSVG(pjURL())}<div class="card-sub">يمسحه الطلاب بكاميرا الجوال</div></div>`; } catch (e) { toast('⚠️ تعذر إنشاء رمز QR.'); }
+}
+async function pjReset() {
+    if (!confirm('تغيير رابط التسليم؟\nالرابط القديم يتوقف فوراً لكل الشعب، وستحتاج لإرسال الرابط الجديد للطلاب. الملفات المرفوعة لا تتأثر.')) return;
+    try { await pjEnsureKey(true); toast('✅ تم إنشاء رابط جديد. أرسله للطلاب.'); pjRender(); } catch (e) { afFail(e); }
+}
+async function pjClear() {
+    if (!confirm(`حذف كل ملفات «${pjBox.title}» لهذه الشعبة نهائياً (${pjSize(pjItems.reduce((a, i) => a + i.size, 0))})؟\nلا يمكن استرجاعها. التقييمات والدرجات لا تتأثر.`)) return;
+    try { const d = await afPost('proj_clear_box', { box: pjBox.id }); if (d.status !== 'success') throw new Error(d.message); toast('✅ تم حذف الملفات.'); pjRender(); } catch (e) { afFail(e); }
+}
+// تنزيل بتذكرة قصيرة العمر حتى لا تمر الملفات الكبيرة عبر ذاكرة المتصفح
+async function pjDownload(body) {
+    try {
+        const d = await afPost('proj_ticket', body);
+        if (d.status !== 'success') throw new Error(d.message);
+        const a = document.createElement('a'); a.href = scriptURL + '?action=proj_dl&tk=' + encodeURIComponent(d.tk); a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('⬇️ بدأ التنزيل.', 'info');
+    } catch (e) { afFail(e); }
+}
+function pjZip(group) { pjDownload({ box: pjBox.id, group }); }
+
+// ---------- ملفات مجموعة ----------
+function pjFilesHTML(name, withActions) {
+    const its = pjGroupItems(name).slice().sort((a, b) => a.kind === b.kind ? a.path.localeCompare(b.path, 'ar') : a.kind === 'file' ? -1 : 1);
+    if (!its.length) return '<div class="card-sub">لم تسلّم المجموعة شيئاً بعد.</div>';
+    return `<div class="pj-files">${its.map(i => {
+        const head = i.kind === 'link' ? '🔗' : i.kind === 'note' ? '📝' : pjIcon(i.path);
+        const title = i.kind === 'link' ? `<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.path)}</a><div class="card-sub" dir="ltr" style="overflow-wrap:anywhere">${esc(i.url)}</div>` : i.kind === 'note' ? `<div class="pj-note">${esc(i.url)}</div>` : esc(i.path);
+        const acts = i.kind !== 'file' ? '' : `${pjCanPreview(i.path) ? `<button class="btn btn-sm btn-soft" onclick="pjPreview(${i.id})" title="معاينة"><i class="fa-regular fa-eye"></i></button>` : ''}<button class="btn btn-sm btn-soft" onclick="pjDownload({id:${i.id}})" title="تنزيل"><i class="fa-solid fa-download"></i></button>`;
+        return `<div class="pj-file"><span class="pj-ico">${head}</span><div style="min-width:0"><div class="pj-path">${title}</div><div class="card-sub">${esc(i.by)} · ${afDate(i.ts)}${i.kind === 'file' ? ' · ' + pjSize(i.size) : ''}${i.late ? ' · <span class="badge b-warn">متأخر</span>' : ''}</div></div>
+            <div class="af-acts">${acts}${withActions ? `<button class="btn btn-sm btn-danger" onclick="pjDelItem(${i.id})" title="حذف"><i class="fa-solid fa-xmark"></i></button>` : ''}</div></div>`;
+    }).join('')}</div>`;
+}
+let pjGroupName = null;
+function pjOpenGroup(k, name) {
+    pjGroupName = k >= 0 ? afCls.groups[k].name : name;
+    afView = 'proj-group';
+    const g = afCls.groups[k];
+    afBody().innerHTML = `<button class="btn btn-sm btn-soft" onclick="afRenderCls()"><i class="fa-solid fa-arrow-right"></i> المشاريع</button>
+        <div class="af-who"><b>📦 ${esc(pjGroupName)}</b>${g ? `<span class="card-sub">${esc(g.students.join('، '))}</span>` : ''}</div>
+        <div class="btn-row" style="margin-bottom:10px"><button class="btn btn-primary" onclick="pjZip(${esc(JSON.stringify(pjGroupName))})"><i class="fa-solid fa-file-zipper"></i> تنزيل المشروع كاملاً ZIP</button>${g ? `<button class="btn btn-accent" onclick="pjEval(${k})"><i class="fa-solid fa-clipboard-check"></i> تقييم المجموعة</button>` : ''}</div>
+        ${pjFilesHTML(pjGroupName, true)}<div id="pjPrev"></div>`;
+}
+async function pjDelItem(id) {
+    const it = pjItems.find(i => i.id === id);
+    if (!confirm(`حذف «${it.path}» نهائياً؟`)) return;
+    try { const d = await afPost('proj_delete_item', { id }); if (d.status !== 'success') throw new Error(d.message); pjItems = pjItems.filter(i => i.id !== id); toast('✅ تم الحذف.'); pjOpenGroup(afCls.groups.findIndex(g => g.name === pjGroupName), pjGroupName); } catch (e) { afFail(e); }
+}
+function pjEval(k) { afEvalGroup(k); }
+
+// ---------- المعاينة: أنواع آمنة فقط، داخل المنصة ----------
+const PJ_PREV = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', pdf: 'application/pdf', mp4: 'video/mp4', webm: 'video/webm', mov: 'video/mp4', mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4' };
+const PJ_TEXT = ['txt', 'py', 'js', 'html', 'htm', 'css', 'json', 'csv', 'md', 'java', 'c', 'cpp', 'h', 'cs', 'php', 'sql', 'xml', 'ino', 'kt', 'swift', 'ts', 'rb', 'go', 'sh', 'bat', 'ini', 'yml', 'yaml'];
+const pjExt = p => String(p).split('.').pop().toLowerCase();
+const pjCanPreview = p => PJ_PREV[pjExt(p)] || PJ_TEXT.includes(pjExt(p));
+async function pjPreview(id) {
+    const it = pjItems.find(i => i.id === id), box = document.getElementById('pjPrev') || document.getElementById('afProjEval');
+    if (!box) return;
+    if (it.size > 60 * 1048576) return toast('⚠️ الملف كبير على المعاينة، نزّله.');
+    box.innerHTML = '<div class="pj-prev"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i></div></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try {
+        const r = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'proj_preview', id }) });
+        const ct = r.headers.get('Content-Type') || '';
+        if (ct.includes('json')) { const d = await r.json(); throw new Error(d.message); }
+        const raw = await r.blob(), ext = pjExt(it.path);
+        let inner;
+        if (PJ_TEXT.includes(ext)) {
+            // الكود يُعرض نصاً فقط ولا يُشغَّل
+            const txt = await raw.slice(0, 400000).text();
+            inner = `<pre class="pj-code" dir="ltr"></pre>`; box.innerHTML = pjPrevWrap(it, inner); box.querySelector('pre').textContent = txt + (raw.size > 400000 ? '\n… (الملف أطول، نزّله لقراءته كاملاً)' : ''); return;
+        }
+        const url = URL.createObjectURL(new Blob([raw], { type: PJ_PREV[ext] }));
+        inner = PJ_PREV[ext].startsWith('image/') ? `<img src="${url}" alt="">` : PJ_PREV[ext] === 'application/pdf' ? `<iframe src="${url}" title="معاينة"></iframe>` : PJ_PREV[ext].startsWith('video/') ? `<video src="${url}" controls></video>` : `<audio src="${url}" controls></audio>`;
+        box.innerHTML = pjPrevWrap(it, inner);
+    } catch (e) { box.innerHTML = ''; afFail(e); }
+}
+function pjPrevWrap(it, inner) {
+    return `<div class="pj-prev"><div class="af-card-head"><b>${pjIcon(it.path)} ${esc(it.path)}</b><div class="af-acts"><button class="btn btn-sm btn-soft" onclick="pjDownload({id:${it.id}})"><i class="fa-solid fa-download"></i> تنزيل</button><button class="btn btn-sm btn-soft" onclick="this.closest('.pj-prev').parentElement.innerHTML=''"><i class="fa-solid fa-xmark"></i></button></div></div>${inner}</div>`;
 }
 
 </script>
