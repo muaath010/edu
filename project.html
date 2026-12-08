@@ -90,11 +90,12 @@ async function load(keep) {
     D.skew = D.now - Date.now() / 1000; // فرق ساعة الجهاز عن الخادم
     $('tName').innerText = D.teacher ? 'المعلم: ' + D.teacher : '';
     if (!D.boxes.length) return showEmpty('لا توجد مشاريع مفتوحة للتسليم حالياً.');
-    if (keep && box) { box = D.boxes.find(b => b.id === box.id) || null; group = box && box.groups.find(g => g.name === group?.name) || null; return render(); }
+    if (keep && box) { box = D.boxes.find(b => b.id === box.id) || null; group = box && box.groups.find(g => g.name === group?.name) || null; if (!group || !group.students.includes(student)) student = box && box.individual && group ? group.name : null; return render(); }
     // آخر اختيار على هذا الجهاز
     box = D.boxes.find(b => b.id === lastPick.box) || (D.boxes.length === 1 ? D.boxes[0] : null);
     group = box ? box.groups.find(g => g.name === lastPick.group) || null : null;
     student = group && group.students.includes(lastPick.student) ? lastPick.student : null;
+    if (box && box.individual && group) student = group.name;
     render();
 }
 function showEmpty(t) { $('app').innerHTML = `<div class="empty">${t}</div>`; }
@@ -108,13 +109,16 @@ function render() {
         h += timerHTML();
         if (box.instructions) h += `<div class="card"><h3>📋 تعليمات المشروع</h3><div class="instr">${esc(box.instructions)}</div></div>`;
         if (box.criteria.length) h += `<div class="card"><h3>🎯 كيف سيُقيَّم مشروعكم${box.total ? ` (من ${box.total})` : ''}</h3>${box.criteria.map(c => `<div class="crit"><span>${esc(c.name)}</span><span>${c.max}</span></div>`).join('')}</div>`;
-        if (!box.groups.length) h += `<div class="card"><div class="muted">لم يوزع المعلم المجموعات بعد.</div></div>`;
+        if (box.individual) h += `<label class="l" for="sGroup">2) اسمك</label><select id="sGroup" onchange="pickSelf(this.value)"><option value="">اختر اسمك من الكشف</option>${box.groups.map((g, i) => `<option value="${i}"${group && g.name === group.name ? ' selected' : ''}>${i + 1}. ${esc(g.name)}${g.items.length ? ' ✓' : ''}</option>`).join('')}</select>`;
+        else if (box.self) h += `<label class="l" for="sGroup">2) رقم مجموعتك</label><select id="sGroup" onchange="pickGroup(this.value)"><option value="">اختر مجموعتك</option>${box.groups.map((g, i) => `<option value="${i}"${group && g.name === group.name ? ' selected' : ''}>${esc(g.name)}${g.students.length ? ` · ${g.students.map(n => n.split(' ')[0]).join('، ')}` : ' · لا أحد بعد'}${box.group_max && g.students.length >= box.group_max ? ' (مكتملة)' : ''}</option>`).join('')}</select>`;
+        else if (!box.groups.length) h += `<div class="card"><div class="muted">لم يوزع المعلم المجموعات بعد.</div></div>`;
         else h += `<label class="l" for="sGroup">2) مجموعتك</label><select id="sGroup" onchange="pickGroup(this.value)"><option value="">اختر مجموعتك</option>${box.groups.map((g, i) => `<option value="${i}"${group && g.name === group.name ? ' selected' : ''}>${esc(g.name)} (${g.items.length ? 'سلّمت ✓' : 'لم تسلّم'})</option>`).join('')}</select>`;
     }
     if (box && group) {
-        h += `<label class="l">3) اسمك</label><div class="members">${group.students.map((n, i) => `<button class="member${n === student ? ' on' : ''}" onclick="pickStudent(${i})">${esc(n)}</button>`).join('')}</div>`;
+        if (!box.individual) h += `<label class="l">3) اسمك</label>${group.students.length ? `<div class="members">${group.students.map((n, i) => `<button class="member${n === student ? ' on' : ''}" onclick="pickStudent(${i})">${esc(n)}</button>`).join('')}</div>` : ''}`
+            + (box.self && !student && box.state !== 'closed' && !(box.group_max && group.students.length >= box.group_max) ? `<div class="card"><h3>${group.students.length ? 'لست في القائمة؟ انضم إلى هذه المجموعة' : 'كن أول من ينضم إلى هذه المجموعة'}</h3><select id="sJoin"><option value="">اختر اسمك من الكشف</option>${box.free.map(n => `<option>${esc(n)}</option>`).join('')}</select><button class="btn btn-accent" style="margin-top:8px;width:100%" onclick="joinGroup()">➕ انضمام إلى ${esc(group.name)}</button><div class="muted" style="margin-top:6px">لا يظهر اسمك؟ أنت منضم لمجموعة أخرى. راجع معلمك إذا أخطأت.</div></div>` : '');
         const closed = box.state === 'closed', graded = group.graded;
-        if (graded) h += `<div class="err-box">✅ تم تقييم مشروع مجموعتكم، ولا يمكن إضافة ملفات بعد الآن.</div>`;
+        if (graded) h += `<div class="err-box">✅ تم تقييم ${box.individual ? 'مشروعك' : 'مشروع مجموعتكم'}، ولا يمكن إضافة ملفات بعد الآن.</div>`;
         else if (closed) h += `<div class="err-box">⛔ انتهى موعد التسليم وأُغلق الاستلام.</div>`;
         else if (student) h += `<div class="drop" id="drop"><div class="big">📤</div><b>اسحب ملفات أو مجلدات المشروع هنا</b>
             <div class="row"><button class="btn btn-primary" onclick="$('inF').click()">📄 اختيار ملفات</button><button class="btn btn-primary" id="btnDir" onclick="$('inD').click()">📁 اختيار مجلد</button></div>
@@ -125,7 +129,7 @@ function render() {
             <div class="card hide" id="noteBox"><textarea id="nText" rows="3" maxlength="2000" placeholder="اكتب ملاحظتك للمعلم (مثلاً: طريقة تشغيل المشروع)"></textarea><button class="btn btn-accent" style="margin-top:8px;width:100%" onclick="sendNote()">إرسال الملاحظة</button></div>`;
         else h += `<div class="card"><div class="muted">👆 اختر اسمك لتظهر لك أزرار الرفع.</div></div>`;
         h += `<div class="queue" id="queue"></div><div id="receipt"></div>`;
-        h += `<div class="card"><h3>📦 ما سلّمته المجموعة (${group.items.length})</h3>${filesHTML()}<div class="lock">🔒 الملفات محفوظة لدى المعلم فقط، ولا يمكن فتحها أو تنزيلها من هنا.</div></div>`;
+        h += `<div class="card"><h3>📦 ${box.individual ? 'ما سلّمته' : 'ما سلّمته المجموعة'} (${group.items.length})</h3>${filesHTML()}<div class="lock">🔒 الملفات محفوظة لدى المعلم فقط، ولا يمكن فتحها أو تنزيلها من هنا.</div></div>`;
     }
     $('app').innerHTML = h;
     if ($('drop')) setupDrop();
@@ -156,6 +160,17 @@ setInterval(tick, 1000);
 function toggle(id) { $(id).classList.toggle('hide'); }
 function pickBox(v) { if (!busyOk()) { $('sBox').value = box ? box.id : ''; return; } box = D.boxes.find(b => b.id == v) || null; group = null; student = null; remember(); render(); }
 function pickGroup(v) { if (!busyOk()) return render(); group = box.groups[+v] || null; student = null; remember(); render(); }
+function pickSelf(v) { if (!busyOk()) return render(); group = box.groups[+v] || null; student = group ? group.name : null; remember(); render(); }
+async function joinGroup() {
+    const name = $('sJoin').value;
+    if (!name) return alert('⚠️ اختر اسمك أولاً.');
+    if (!confirm(`انضمام «${name}» إلى ${group.name}؟\nلا يمكنك تغيير مجموعتك بعد ذلك إلا عن طريق المعلم.`)) return;
+    try {
+        const r = await post('proj_join', { box: box.id, group: group.name, student: name });
+        if (r.status !== 'success') { alert('⚠️ ' + (r.message || 'تعذر الانضمام')); return load(true); }
+        student = name; remember(); await load(true); student = name; render();
+    } catch (e) { alert('❌ تعذر الاتصال، حاول مرة أخرى.'); }
+}
 function pickStudent(i) { if (!busyOk()) return; student = group.students[i]; remember(); render(); }
 function busyOk() { return !active && !queue.some(q => q.state === 'wait') || confirm('يوجد رفع جارٍ وسيتوقف. متابعة؟') && (queue = queue.filter(q => q.state !== 'wait'), true); }
 
@@ -239,7 +254,7 @@ async function finishBatch() {
 function showReceipt(ok, bad, late, what) {
     const t = new Date().toLocaleString('ar-OM', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     const el = $('receipt'); if (!el) return;
-    el.innerHTML = ok ? `<div class="receipt">✅ تم استلام ${what || nFiles(ok)} بنجاح${late ? ' <span class="badge b-warn">متأخر</span>' : ''}<br>المجموعة: ${esc(group.name)} · بواسطة: ${esc(student)}<br>الوقت: ${t}<br>رقم الإيصال: <b dir="ltr">${esc((batch || '').toUpperCase())}</b>${bad ? `<br><span style="color:var(--bad-ink)">⚠️ لم يُرفع ${nFiles(bad)}، راجع القائمة أعلاه.</span>` : ''}</div>`
+    el.innerHTML = ok ? `<div class="receipt">✅ تم استلام ${what || nFiles(ok)} بنجاح${late ? ' <span class="badge b-warn">متأخر</span>' : ''}<br>${box.individual ? '' : `المجموعة: ${esc(group.name)} · `}بواسطة: ${esc(student)}<br>الوقت: ${t}<br>رقم الإيصال: <b dir="ltr">${esc((batch || '').toUpperCase())}</b>${bad ? `<br><span style="color:var(--bad-ink)">⚠️ لم يُرفع ${nFiles(bad)}، راجع القائمة أعلاه.</span>` : ''}</div>`
         : `<div class="err-box">⚠️ لم يُرفع أي ملف. راجع الأسباب في القائمة أعلاه.</div>`;
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
